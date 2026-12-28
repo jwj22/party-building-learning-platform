@@ -374,4 +374,47 @@ VueRouter.prototype.replace = function replace(location, onResolve, onReject) {
 }
 
 
+// 各角色登录后的首页
+const ROLE_HOME = {
+  '学生': '/student/home',
+  '负责人': '/clubManager/home',
+  '管理员': '/admin/home'
+}
+
+// 路由守卫：未登录只能访问登录/注册页，已登录不能跨角色访问其他端页面
+router.beforeEach((to, from, next) => {
+  if (to.path === '/' || to.path === '/register') {
+    return next()
+  }
+
+  const token = localStorage.getItem('token')
+  let userInfo = null
+  try {
+    userInfo = JSON.parse(localStorage.getItem('userInfo') || 'null')
+  } catch (e) {
+    userInfo = null
+  }
+
+  if (!token || !userInfo || !userInfo.role) {
+    localStorage.removeItem('token')
+    localStorage.removeItem('userInfo')
+    return next('/')
+  }
+
+  let requiredRole = null
+  if (to.path.startsWith('/admin')) {
+    requiredRole = '管理员'
+  } else if (to.path.startsWith('/clubManager')) {
+    requiredRole = '负责人'
+  } else if (to.path.startsWith('/student')) {
+    requiredRole = '学生'
+  }
+
+  if (requiredRole && userInfo.role !== requiredRole) {
+    return next(ROLE_HOME[userInfo.role] || '/')
+  }
+
+  next()
+})
+
 export default router

@@ -283,6 +283,7 @@ export default {
         type: 'warning'
       })
         .then(() => {
+          localStorage.removeItem('token');
           localStorage.removeItem('userInfo');
           this.$notify({
             title: '成功',

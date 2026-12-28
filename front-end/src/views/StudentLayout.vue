@@ -337,6 +337,8 @@ export default {
             if (localRole === '学生' && currentRole === '负责人') {
               this.stopRoleCheck();
               this.$message.warning('您的身份已变更为负责人，请重新登录');
+              localStorage.removeItem('token');
+
               localStorage.removeItem('userInfo');
               this.$router.push('/');
             }
@@ -388,6 +390,8 @@ export default {
         type: 'warning'
       })
         .then(() => {
+          localStorage.removeItem('token');
+
           localStorage.removeItem('userInfo');
           this.$notify({
             title: '成功',
