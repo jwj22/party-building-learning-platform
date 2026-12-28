@@ -30,12 +30,12 @@ GitHub 仓库：<https://github.com/jwj22/party-building-learning-platform>
 
 ## 技术栈
 
-| 端 | 技术 |
-|---|---|
-| 后端 | Java 8、Spring Boot 2.3.5.RELEASE、MyBatis-Plus、MySQL 8.0、JJWT、Maven |
-| Web 管理端 | Vue 2.6、Vue Router 3、Element UI 2.15、Axios、ECharts 5、Vue CLI |
-| 微信小程序端 | 微信小程序原生框架（JavaScript / WXML / WXSS） |
-| 测试脚本 | Node.js（无第三方依赖，直接请求本地服务与 MySQL） |
+| 端       | 技术                                                                 |
+| ------- | ------------------------------------------------------------------ |
+| 后端      | Java 8、Spring Boot 2.3.5.RELEASE、MyBatis-Plus、MySQL 8.0、JJWT、Maven |
+| Web 管理端 | Vue 2.6、Vue Router 3、Element UI 2.15、Axios、ECharts 5、Vue CLI       |
+| 微信小程序端  | 微信小程序原生框架（JavaScript / WXML / WXSS）                                |
+| 测试脚本    | Node.js（无第三方依赖，直接请求本地服务与 MySQL）                                    |
 
 ## 仓库结构
 
@@ -79,17 +79,17 @@ mysql -uroot -p club_activity_system < seed.sql
 
 演示账号（密码均为 `123456`）：
 
-| 用户名 | 角色 |
-|---|---|
-| `student1` | 学生 |
+| 用户名              | 角色  |
+| ---------------- | --- |
+| `student1`       | 学生  |
 | `clubpresident2` | 负责人 |
-| `admin1` | 管理员 |
+| `admin1`         | 管理员 |
 
 也可以在 Web 登录页跳转注册页自行注册学生账号；种子数据中另有 `student2`、`student3`、`clubpresident1` 可选用。
 
 ### 2. 配置并启动后端
 
-数据库密码不写入仓库：启动前设置环境变量 `MYSQL_PASSWORD`；本地开发也可以把它写进已被 `.gitignore` 忽略的 `back-end/src/main/resources/application-local.yml`（默认激活 `local` profile）：
+数据库密码不写入仓库：启动前设置环境变量 `MYSQL_PASSWORD`，或写入本地 `back-end/src/main/resources/application-local.yml`（`local` profile 默认激活）：
 
 ```yaml
 spring:
@@ -113,12 +113,12 @@ MYSQL_PASSWORD="你的数据库密码" mvn spring-boot:run
 
 常用环境变量：
 
-| 变量 | 说明 | 默认 |
-|---|---|---|
-| `MYSQL_PASSWORD` | 数据库密码（必填） | 空 |
-| `MYSQL_USERNAME` | 数据库用户名 | `root` |
-| `JWT_SECRET` / `JWT_EXPIRATION` | JWT 密钥与有效期（生产环境务必设置 `JWT_SECRET`） | 开发默认值 / 86400000 |
-| `FILE_UPLOAD_PATH` / `FILE_UPLOAD_URL_PREFIX` | 上传文件目录与访问前缀 | `D:/uploads/` / `http://localhost:18007/uploads/` |
+| 变量                                            | 说明                                | 默认                                                |
+| --------------------------------------------- | --------------------------------- | ------------------------------------------------- |
+| `MYSQL_PASSWORD`                              | 数据库密码（必填）                         | 空                                                 |
+| `MYSQL_USERNAME`                              | 数据库用户名                            | `root`                                            |
+| `JWT_SECRET` / `JWT_EXPIRATION`               | JWT 密钥与有效期（生产环境务必设置 `JWT_SECRET`） | 开发默认值 / 86400000                                  |
+| `FILE_UPLOAD_PATH` / `FILE_UPLOAD_URL_PREFIX` | 上传文件目录与访问前缀                       | `D:/uploads/` / `http://localhost:18007/uploads/` |
 
 后端默认端口 `18007`；数据库地址与端口直接在 `application.yml` 的 `spring.datasource.url` 中修改。
 
@@ -150,11 +150,11 @@ npm run serve
 node scripts/regression/run-all.js
 ```
 
-| 脚本 | 断言数 | 覆盖内容 |
-|---|---|---|
-| `backend-api.js` | 18 | 登录鉴权、401/405/400、CORS 预检、上传鉴权、答题判分与事务 |
-| `wechat-pages.js` | 23 | 未登录跳转、登录校验、题库、答题流程、成绩、历史、详情 |
-| `wechat-api.js` | 11 | 小程序登录与 10 个业务接口 |
+| 脚本                | 断言数 | 覆盖内容                                  |
+| ----------------- | --- | ------------------------------------- |
+| `backend-api.js`  | 18  | 登录鉴权、401/405/400、CORS 预检、上传鉴权、答题判分与事务 |
+| `wechat-pages.js` | 23  | 未登录跳转、登录校验、题库、答题流程、成绩、历史、详情           |
+| `wechat-api.js`   | 11  | 小程序登录与 10 个业务接口                       |
 
 脚本在 `finally` 中清理本次写入的 `answer_record` / `answer_detail` 数据。环境变量、数据库连接推导等细节见 [scripts/regression/README.md](scripts/regression/README.md)。
 
