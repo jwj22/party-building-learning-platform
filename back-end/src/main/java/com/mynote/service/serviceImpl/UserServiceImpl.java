@@ -3,6 +3,7 @@ package com.mynote.service.serviceImpl;
 import com.mynote.entity.User;
 import com.mynote.mapper.UserMapper;
 import com.mynote.service.UserService;
+import com.mynote.util.PasswordUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Date;
@@ -27,7 +28,13 @@ public class UserServiceImpl implements UserService {
         }
         
         // 验证密码和角色
-        if (user.getPassword().equals(password) && user.getRole().equals(role)) {
+        if (PasswordUtil.matches(password, user.getPassword()) && user.getRole().equals(role)) {
+            // 历史明文密码登录成功后自动升级为 BCrypt 哈希
+            if (!PasswordUtil.isEncoded(user.getPassword())) {
+                String encoded = PasswordUtil.encode(password);
+                userMapper.updatePassword(user.getId(), encoded);
+                user.setPassword(encoded);
+            }
             return user;
         }
         return null;
@@ -44,7 +51,7 @@ public class UserServiceImpl implements UserService {
         // 创建新用户
         User user = new User();
         user.setUsername(username);
-        user.setPassword(password);
+        user.setPassword(PasswordUtil.encode(password));
         user.setRole("学生");
         user.setCreateTime(new Date());
         user.setIsDisabled("否");
@@ -72,11 +79,11 @@ public class UserServiceImpl implements UserService {
             return false;
         }
         
-        if (!user.getPassword().equals(oldPassword)) {
+        if (!PasswordUtil.matches(oldPassword, user.getPassword())) {
             return false;
         }
         
-        userMapper.updatePassword(userId, newPassword);
+        userMapper.updatePassword(userId, PasswordUtil.encode(newPassword));
         return true;
     }
     
@@ -140,6 +147,7 @@ public class UserServiceImpl implements UserService {
         if (user.getPassword() == null || user.getPassword().isEmpty()) {
             user.setPassword("123456");
         }
+        user.setPassword(PasswordUtil.encode(user.getPassword()));
         user.setCreateTime(new Date());
         if (user.getIsDisabled() == null) {
             user.setIsDisabled("否");
@@ -190,7 +198,7 @@ public class UserServiceImpl implements UserService {
     public Map<String, Object> getTestAccounts() {
         Map<String, Object> result = new HashMap<>();
         
-        // 获取每个身份的一个测试账号
+        // 获取每个身份的一个测试账号（只返回用户名，不返回密码或哈希）
         User student = userMapper.findOneByRole("学生");
         User clubManager = userMapper.findOneByRole("负责人");
         User admin = userMapper.findOneByRole("管理员");
@@ -200,21 +208,18 @@ public class UserServiceImpl implements UserService {
         if (student != null) {
             Map<String, String> studentAccount = new HashMap<>();
             studentAccount.put("username", student.getUsername());
-            studentAccount.put("password", student.getPassword());
             accounts.put("学生", studentAccount);
         }
         
         if (clubManager != null) {
             Map<String, String> clubManagerAccount = new HashMap<>();
             clubManagerAccount.put("username", clubManager.getUsername());
-            clubManagerAccount.put("password", clubManager.getPassword());
             accounts.put("负责人", clubManagerAccount);
         }
         
         if (admin != null) {
             Map<String, String> adminAccount = new HashMap<>();
             adminAccount.put("username", admin.getUsername());
-            adminAccount.put("password", admin.getPassword());
             accounts.put("管理员", adminAccount);
         }
         

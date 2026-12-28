@@ -11,12 +11,12 @@
           v-for="(account, role) in testAccounts" 
           :key="role"
           class="test-account-item"
-          @click="fillAccount(account.username, account.password, role)"
+          @click="fillAccount(account.username, role)"
         >
           <div class="account-role">{{ role }}</div>
           <div class="account-info">
             <div class="account-username">账号：{{ account.username }}</div>
-            <div class="account-password">密码：{{ account.password }}</div>
+            <div class="account-password">密码：{{ demoPassword }}</div>
           </div>
         </div>
         <div v-if="testAccountsLoading" class="test-accounts-loading">加载中...</div>
@@ -162,8 +162,9 @@ export default {
       captchaCode: '',
       loading: false,
       showTestAccounts: false, // 控制测试账号卡片显示/隐藏
-      testAccounts: {}, // 测试账号数据
+      testAccounts: {}, // 测试账号数据（仅含用户名，不含密码）
       testAccountsLoading: false, // 测试账号加载状态
+      demoPassword: '123456', // 演示账号默认密码与后台新增用户默认密码一致
       rules: {
         username: [
           { required: true, message: '请输入用户名', trigger: 'blur' }
@@ -337,9 +338,9 @@ export default {
     },
     
     // 填充账号密码
-    fillAccount(username, password, role) {
+    fillAccount(username, role) {
       this.loginForm.username = username;
-      this.loginForm.password = password;
+      this.loginForm.password = this.demoPassword;
       this.loginForm.role = role;
     }
   }

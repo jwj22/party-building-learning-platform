@@ -1,5 +1,7 @@
 package com.mynote.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.Date;
 
 /**
@@ -8,6 +10,7 @@ import java.util.Date;
 public class User {
     private Integer id;
     private String username;
+    @JsonIgnore
     private String password;
     private String role; // 角色：学生、负责人、管理员
     private Date createTime;
