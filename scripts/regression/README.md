@@ -42,12 +42,16 @@ node scripts/regression/wechat-api.js    # 11 项：小程序业务接口
 
 ## 测试数据清理
 
-- 三个脚本只写入 `answer_record` 与 `answer_detail`，并在 `finally` 中按本次生成的 `recordId` 精确删除，执行失败也会清理。
-- 每次运行结束后会打印清理结果与残留计数（应为 0）；上传接口只发送非图片文件，不会落盘。
-- 如需手工复核：`SELECT COALESCE(MAX(id),0) FROM answer_record;` 应回到运行前基线（当前为 92）。
+三个脚本只写入 `answer_record` 与 `answer_detail`，并在 `finally` 中按本次生成的 `recordId` 精确删除，执行失败也会清理。
+
+每次运行结束后会打印清理结果与残留计数（应为 0）；上传接口只发送非图片文件，不会落盘。
+
+如需手工复核：`SELECT COALESCE(MAX(id),0) FROM answer_record;` 应回到运行前基线（当前为 92）。
 
 ## 约定与注意
 
-- `wechat-pages.js` 直接用真实页面 JS + 模拟 `wx` 运行时跑通链路，不依赖微信开发者工具模拟器；真机与模拟器的界面验证仍需手工完成。
-- `scripts/regression/` 属于黑盒回归，不替代后续引入的 JUnit 单元测试（第一周 D5 任务）。
-- 接口契约变化（如错误提示文案）时需同步更新对应断言。
+`wechat-pages.js` 直接用真实页面 JS + 模拟 `wx` 运行时跑通链路，不依赖微信开发者工具模拟器；真机与模拟器的界面验证仍需手工完成。
+
+`scripts/regression/` 属于黑盒回归，不替代后续引入的 JUnit 单元测试（第一周 D5 任务）。
+
+接口契约变化（如错误提示文案）时需同步更新对应断言。

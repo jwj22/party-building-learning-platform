@@ -8,29 +8,43 @@
 
 ### 1. 用户认证
 
-- **登录**（`pages/login/login`）：调用 `/api/wechat/login`，以学生身份登录
-- **注册**（`pages/register/register`）：用户名 + 密码 + 确认密码，注册成功后返回登录
-- **修改密码**（`pages/changePassword/changePassword`）、**编辑资料**（`pages/changeProfile/changeProfile`）
-- 登录成功后保存 `userInfo` 与 `token`；未登录访问受限页面自动跳转登录页
-- 业务请求在请求头注入 `Authorization: Bearer <token>`，上传接口（`wx.uploadFile`）同样携带鉴权头
+**登录**（`pages/login/login`）：调用 `/api/wechat/login`，以学生身份登录
+
+**注册**（`pages/register/register`）：用户名 + 密码 + 确认密码，注册成功后返回登录
+
+**修改密码**（`pages/changePassword/changePassword`）、**编辑资料**（`pages/changeProfile/changeProfile`）
+
+登录成功后保存 `userInfo` 与 `token`；未登录访问受限页面自动跳转登录页
+
+业务请求在请求头注入 `Authorization: Bearer <token>`，上传接口（`wx.uploadFile`）同样携带鉴权头
 
 ### 2. 党建学习
 
-- **首页**（`pages/index/index`）：轮播图、咨询/公告入口等
-- **题库中心**（`pages/qindex/qindex`）：题库列表，进入答题
-- **在线答题**（`pages/exam/exam`）：单题作答、上一题/下一题、提交判分；支持单选、多选、判断
-- **成绩页**（`pages/result/result`）：展示本次得分与评级
-- **答题历史**（`pages/history/history`）：历史记录列表
-- **答题详情**（`pages/detail/detail`）：逐题查看作答结果、正确答案与解析（错题集）
+**首页**（`pages/index/index`）：轮播图、咨询/公告入口等
+
+**题库中心**（`pages/qindex/qindex`）：题库列表，进入答题
+
+**在线答题**（`pages/exam/exam`）：单题作答、上一题/下一题、提交判分；支持单选、多选、判断
+
+**成绩页**（`pages/result/result`）：展示本次得分与评级
+
+**答题历史**（`pages/history/history`）：历史记录列表
+
+**答题详情**（`pages/detail/detail`）：逐题查看作答结果、正确答案与解析（错题集）
 
 ### 3. 校园与党建活动
 
-- **板块**（`pages/club/club`、`pages/clubDetail/clubDetail`）、**我的板块**（`pages/myClubs/myClubs`）
-- **活动**（`pages/activity/activity`、`pages/activityDetail/activityDetail`）
-- **论坛**（`pages/forum/forum`、`pages/forumDetail/forumDetail`、`pages/myReplies/myReplies`）
-- **资讯与公告**（`pages/news/news`、`pages/newsDetail/newsDetail`、`pages/announcement/announcement`、`pages/announcementDetail/announcementDetail`）
-- **申请**（`pages/clubApplication/clubApplication`、`pages/clubEstablishment/clubEstablishment`）
-- **我的**（`pages/mine/mine`）
+**板块**（`pages/club/club`、`pages/clubDetail/clubDetail`）、**我的板块**（`pages/myClubs/myClubs`）
+
+**活动**（`pages/activity/activity`、`pages/activityDetail/activityDetail`）
+
+**论坛**（`pages/forum/forum`、`pages/forumDetail/forumDetail`、`pages/myReplies/myReplies`）
+
+**资讯与公告**（`pages/news/news`、`pages/newsDetail/newsDetail`、`pages/announcement/announcement`、`pages/announcementDetail/announcementDetail`）
+
+**申请**（`pages/clubApplication/clubApplication`、`pages/clubEstablishment/clubEstablishment`）
+
+**我的**（`pages/mine/mine`）
 
 > 小程序端以学生身份使用；负责人和管理员请使用 Web 管理端。
 
@@ -48,9 +62,11 @@ clubApplication / clubEstablishment / changePassword / changeProfile / mine / lo
 
 ## 技术栈
 
-- 微信小程序原生框架（JavaScript / WXML / WXSS）
-- RESTful API，统一在 `utils/api.js` 中封装
-- 本地存储：`wx.getStorageSync` / `wx.setStorageSync`（`token`、`userInfo`）
+微信小程序原生框架（JavaScript / WXML / WXSS）
+
+RESTful API，统一在 `utils/api.js` 中封装
+
+本地存储：`wx.getStorageSync` / `wx.setStorageSync`（`token`、`userInfo`）
 
 ## 项目结构
 
@@ -117,10 +133,13 @@ Authorization: Bearer <token>
 
 ### 主要业务接口
 
-- 登录 / 注册：`/api/wechat/login`、`/api/wechat/register`
-- 学生端：`/api/student/*`（板块、活动、公告、资讯、论坛、资料、申请、评论、上传等）
-- 题库与答题：选题库、开始答题、提交答案、历史记录、答题详情
-- 完整接口清单见 `utils/api.js`
+登录 / 注册：`/api/wechat/login`、`/api/wechat/register`
+
+学生端：`/api/student/*`（板块、活动、公告、资讯、论坛、资料、申请、评论、上传等）
+
+题库与答题：选题库、开始答题、提交答案、历史记录、答题详情
+
+完整接口清单见 `utils/api.js`
 
 ## 数据存储
 
