@@ -26,13 +26,14 @@ GitHub 仓库：<https://github.com/jwj22/party-building-learning-platform>
 
 - 26 个 Controller，覆盖用户、板块、活动、公告、资讯、论坛、题库、答题、统计等模块
 - JWT 登录鉴权（HandlerInterceptor + 白名单）、统一 CORS 配置
+- 用户密码使用 BCrypt 哈希存储（历史明文密码登录成功后自动升级）
 - 答题提交事务控制、文件上传、答题自动判分
 
 ## 技术栈
 
 | 端       | 技术                                                                 |
 | ------- | ------------------------------------------------------------------ |
-| 后端      | Java 8、Spring Boot 2.3.5.RELEASE、MyBatis-Plus、MySQL 8.0、JJWT、Maven |
+| 后端      | Java 8、Spring Boot 2.3.5.RELEASE、MyBatis-Plus、MySQL 8.0、JJWT、BCrypt、Maven |
 | Web 管理端 | Vue 2.6、Vue Router 3、Element UI 2.15、Axios、ECharts 5、Vue CLI       |
 | 微信小程序端  | 微信小程序原生框架（JavaScript / WXML / WXSS）                                |
 | 测试脚本    | Node.js（无第三方依赖，直接请求本地服务与 MySQL）                                    |
@@ -166,7 +167,6 @@ node scripts/regression/run-all.js
 
 ## 已知不足
 
-- 密码目前为明文存储与比对（历史实现），尚未接入 BCrypt；公开部署前建议先改造。
 - 种子数据不含用户上传的图片/视频，相关封面和轮播使用外链占位图。
 - 数据源端口、上传目录、前端/小程序接口地址均为本地开发默认值，部署时需修改。
 - 暂无单元测试，当前以 52 项回归脚本作为主要质量保障。
