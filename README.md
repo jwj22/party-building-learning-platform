@@ -2,6 +2,8 @@
 
 面向高校学院党建学习的多端管理系统：**Web 管理端 + 微信小程序端 + Spring Boot 后端**。覆盖党建资讯与公告、板块与活动、论坛交流、题库练习、在线答题、判分与答题记录统计等业务。
 
+GitHub 仓库：<https://github.com/jwj22/party-building-learning-platform>
+
 小程序端截图/演示可自行运行后查看；核心鉴权链路图见 [docs/鉴权链路图.svg](docs/鉴权链路图.svg)。
 
 ## 功能概览
