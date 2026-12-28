@@ -1,0 +1,74 @@
+<!--register.wxml-->
+<view class="register-container">
+  <view class="register-box">
+    <view class="register-header">
+      <text class="title">计算机工程学院 “五育”量化考核系统</text>
+      <text class="subtitle">新用户注册</text>
+    </view>
+
+    <form bindsubmit="handleRegister">
+      <!-- 用户名输入框 -->
+      <view class="form-item">
+        <view class="label">用户名</view>
+        <input 
+          class="input" 
+          type="text" 
+          name="username" 
+          placeholder="请输入用户名（至少3个字符）"
+          value="{{registerForm.username}}"
+          bindinput="handleUsernameInput"
+        />
+      </view>
+
+      <!-- 密码输入框 -->
+      <view class="form-item">
+        <view class="label">密码</view>
+        <input 
+          class="input" 
+          type="password" 
+          name="password" 
+          placeholder="请输入密码（至少6个字符）"
+          value="{{registerForm.password}}"
+          bindinput="handlePasswordInput"
+        />
+      </view>
+
+      <!-- 确认密码输入框 -->
+      <view class="form-item">
+        <view class="label">确认密码</view>
+        <input 
+          class="input" 
+          type="password" 
+          name="confirmPassword" 
+          placeholder="请再次输入密码"
+          value="{{registerForm.confirmPassword}}"
+          bindinput="handleConfirmPasswordInput"
+        />
+      </view>
+
+      <!-- 按钮组 -->
+      <view class="button-group">
+        <button 
+          class="register-btn" 
+          form-type="submit"
+          loading="{{isLoading}}"
+          disabled="{{isLoading}}"
+        >
+          注册
+        </button>
+      </view>
+
+      <!-- 链接 -->
+      <view class="link-group">
+        <text class="link-text">已有账号？</text>
+        <text class="link-action" bindtap="goToLogin">点击登录</text>
+      </view>
+    </form>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-message" wx:if="{{errorMessage}}">
+    {{errorMessage}}
+  </view>
+</view>
+

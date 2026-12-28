@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/club/club",
+    "pages/clubDetail/clubDetail",
+    "pages/activity/activity",
+    "pages/activityDetail/activityDetail",
+    "pages/mine/mine",
+    "pages/changePassword/changePassword",
+    "pages/changeProfile/changeProfile",
+    "pages/clubApplication/clubApplication",
+    "pages/myClubs/myClubs",
+    "pages/clubEstablishment/clubEstablishment",
+    "pages/forum/forum",
+    "pages/forumDetail/forumDetail",
+    "pages/news/news",
+    "pages/newsDetail/newsDetail",
+    "pages/announcement/announcement",
+    "pages/announcementDetail/announcementDetail",
+    "pages/myReplies/myReplies",
+    "pages/logs/logs",
+    "pages/exam/exam",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/detail/detail",
+    "pages/qindex/qindex"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "计算机工程学院党建知识学习平台",
+    "navigationBarBackgroundColor": "#1e3a8a"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1e3a8a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "fontSize": "200px",
+    "iconWidth": "30px",
+    "height": "60px",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/club/club",
+        "text": "板块"
+      },
+      {
+        "pagePath": "pages/activity/activity",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/qindex/qindex",
+        "text": "题库"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+      
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

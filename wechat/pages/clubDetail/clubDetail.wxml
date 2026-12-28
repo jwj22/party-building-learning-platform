@@ -1,0 +1,144 @@
+<!--pages/clubDetail/clubDetail.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <view wx:if="{{loading && !club.id}}" class="loading-wrapper">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{!club.id}}" class="error-wrapper">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">板块不存在或已下线</text>
+    <button class="back-btn" bindtap="navigateBack">返回</button>
+  </view>
+
+  <view wx:else class="detail-container">
+    <!-- 头部信息 -->
+    <view class="detail-header">
+      <view class="header-background" style="background-image: url({{club.logo || defaultLogo}})"></view>
+      <view class="header-content">
+        <image src="{{club.logo || defaultLogo}}" class="club-logo" mode="aspectFill"></image>
+        <view class="header-info">
+          <text class="club-name">{{club.clubName}}</text>
+          <view class="header-meta">
+            <view class="meta-item">
+              <text class="meta-label">分类：</text>
+              <text class="meta-value">{{club.categoryName}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="meta-label">负责人：</text>
+              <text class="meta-value">{{club.presidentName}}</text>
+            </view>
+            <view class="meta-item" wx:if="{{club.presidentPhone}}">
+              <text class="meta-label">电话：</text>
+              <text class="meta-value">{{club.presidentPhone}}</text>
+            </view>
+            <view class="meta-item" wx:if="{{club.foundingTime}}">
+              <text class="meta-label">成立时间：</text>
+              <text class="meta-value">{{club.formattedFoundingTime}}</text>
+            </view>
+          </view>
+          <view class="header-actions">
+            <button 
+              class="action-btn apply-btn {{isApplied ? 'disabled' : ''}}"
+              bindtap="handleApply"
+              disabled="{{isApplied}}"
+            >
+              {{isApplied ? '已申请' : '申请加入'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 内容区域 -->
+    <view class="detail-body">
+      <!-- 板块简介 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">板块简介</text>
+        </view>
+        <view class="section-content">
+          <text class="description-text">{{club.description || '暂无简介'}}</text>
+        </view>
+      </view>
+
+      <!-- 板块成员 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">板块成员</text>
+          <text class="member-count" wx:if="{{members.length > 0}}">({{members.length}}人)</text>
+        </view>
+        <view class="section-content">
+          <view wx:if="{{members.length === 0}}" class="empty-state">
+            <text class="empty-text">暂无成员信息</text>
+          </view>
+          <view wx:else class="members-grid">
+            <view wx:for="{{members}}" wx:key="id" class="member-card">
+              <image src="{{item.avatar || defaultAvatar}}" class="member-avatar" mode="aspectFill"></image>
+              <text class="member-name">{{item.realName}}</text>
+              <text class="member-class" wx:if="{{item.className}}">{{item.className}}</text>
+              <text class="member-major" wx:if="{{item.major}}">{{item.major}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 近期活动 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">近期活动</text>
+          <text class="activity-count" wx:if="{{activities.length > 0}}">({{activities.length}}个)</text>
+        </view>
+        <view class="section-content">
+          <view wx:if="{{activities.length === 0}}" class="empty-state">
+            <text class="empty-text">暂无近期活动</text>
+          </view>
+          <view wx:else class="activities-container">
+            <view wx:for="{{activities}}" wx:key="id" class="activity-card">
+              <!-- 活动海报 -->
+              <view wx:if="{{item.posterList && item.posterList.length > 0}}" class="activity-posters" bindtap="handlePreviewPoster" data-posters="{{item.posters}}">
+                <image 
+                  wx:for="{{item.posterList.slice(0, 3)}}" 
+                  wx:for-item="poster"
+                  wx:key="*this"
+                  src="{{poster}}" 
+                  class="poster-item"
+                  mode="aspectFill"
+                  style="margin-left: {{index * 30}}rpx; z-index: {{3 - index}}"
+                ></image>
+              </view>
+              <view class="activity-top">
+                <text class="activity-name">{{item.activityName}}</text>
+                <view class="activity-tags">
+                  <text class="status-tag status-{{item.statusType}}">{{item.status}}</text>
+                  <text class="type-tag" wx:if="{{item.activityType}}">{{item.activityType}}</text>
+                </view>
+              </view>
+              <view class="activity-info">
+                <view class="activity-detail" wx:if="{{item.formattedStartTime}}">
+                  <text class="detail-label">开始时间：</text>
+                  <text class="detail-value">{{item.formattedStartTime}}</text>
+                </view>
+                <view class="activity-detail" wx:if="{{item.formattedEndTime}}">
+                  <text class="detail-label">结束时间：</text>
+                  <text class="detail-value">{{item.formattedEndTime}}</text>
+                </view>
+                <view class="activity-detail" wx:if="{{item.location}}">
+                  <text class="detail-label">活动地点：</text>
+                  <text class="detail-value">{{item.location}}</text>
+                </view>
+                <view class="activity-detail" wx:if="{{item.participantLimit}}">
+                  <text class="detail-label">参与人数限制：</text>
+                  <text class="detail-value">{{item.participantLimit}}人</text>
+                </view>
+              </view>
+              <view class="activity-desc" wx:if="{{item.description}}">
+                <text class="desc-text">{{item.description}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

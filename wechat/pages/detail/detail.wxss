@@ -1,0 +1,154 @@
+/* pages/detail/detail.wxss */
+page {
+  background-color: #f5f7fc;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #f5f7fc;
+}
+
+.header {
+  padding: 40rpx 32rpx 24rpx 32rpx;
+  background-color: #ffffff;
+  border-bottom-left-radius: 32rpx;
+  border-bottom-right-radius: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1e3a8a;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #7c8b9c;
+}
+
+.list {
+  padding: 0 32rpx 40rpx 32rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+  border: 1rpx solid #eef2f6;
+  transition: all 0.2s;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.q-num {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1e3a8a;
+  background: #eef3ff;
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.status-badge {
+  font-size: 26rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+  font-weight: 500;
+}
+
+.correct-badge {
+  background-color: #e8f7ef;
+  color: #2c7a4d;
+}
+
+.wrong-badge {
+  background-color: #fee9e9;
+  color: #c73a2b;
+}
+
+.question-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #1f2d3d;
+  line-height: 1.5;
+  margin-bottom: 28rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.answer-compare {
+  background: #fafbfc;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.answer-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.answer-row:last-child {
+  margin-bottom: 0;
+}
+
+.answer-label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #7c8b9c;
+}
+
+.answer-value {
+  flex: 1;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+
+.user-ans {
+  color: #4a5b6e;
+}
+
+.correct-ans {
+  color: #2c7a4d;
+  font-weight: 500;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f2f5;
+}
+
+.score-text {
+  font-size: 28rpx;
+  color: #7c8b9c;
+}
+
+.score-number {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.empty-state {
+  text-align: center;
+  padding-top: 200rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #9aa9b9;
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mynote.mapper.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.mynote.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="role" property="role"/>
+        <result column="createTime" property="createTime"/>
+        <result column="realName" property="realName"/>
+        <result column="studentId" property="studentId"/>
+        <result column="className" property="className"/>
+        <result column="major" property="major"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="avatar" property="avatar"/>
+        <result column="bio" property="bio"/>
+        <result column="isDisabled" property="isDisabled"/>
+    </resultMap>
+
+    <select id="findByUsername" resultMap="UserResultMap">
+        SELECT id, username, password, role, createTime, realName, studentId, className, major, phone, email, avatar, bio, isDisabled FROM user WHERE username = #{username}
+    </select>
+
+    <select id="findById" resultMap="UserResultMap">
+        SELECT id, username, password, role, createTime, realName, studentId, className, major, phone, email, avatar, bio, isDisabled FROM user WHERE id = #{id}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO user (username, password, role, createTime) 
+        VALUES (#{username}, #{password}, #{role}, #{createTime})
+    </insert>
+
+    <update id="updatePassword">
+        UPDATE user SET password = #{password} WHERE id = #{id}
+    </update>
+
+    <update id="updateUserProfile">
+        UPDATE user SET 
+            realName = #{realName, jdbcType=VARCHAR},
+            studentId = #{studentId, jdbcType=VARCHAR},
+            className = #{className, jdbcType=VARCHAR},
+            major = #{major, jdbcType=VARCHAR},
+            phone = #{phone, jdbcType=VARCHAR},
+            email = #{email, jdbcType=VARCHAR},
+            avatar = #{avatar, jdbcType=VARCHAR},
+            bio = #{bio, jdbcType=VARCHAR}
+        WHERE id = #{id}
+    </update>
+
+    <select id="findUsersByPage" resultMap="UserResultMap">
+        SELECT id, username, password, role, createTime, realName, studentId, className, major, phone, email, avatar, bio, isDisabled 
+        FROM user 
+        WHERE 1=1
+        <if test="studentId != null and studentId != ''">
+            AND studentId LIKE CONCAT('%', #{studentId}, '%')
+        </if>
+        <if test="realName != null and realName != ''">
+            AND realName LIKE CONCAT('%', #{realName}, '%')
+        </if>
+        <if test="role != null and role != ''">
+            AND role = #{role}
+        </if>
+        <if test="className != null and className != ''">
+            AND className = #{className}
+        </if>
+        <if test="major != null and major != ''">
+            AND major = #{major}
+        </if>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countUsersByCondition" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM user 
+        WHERE 1=1
+        <if test="studentId != null and studentId != ''">
+            AND studentId LIKE CONCAT('%', #{studentId}, '%')
+        </if>
+        <if test="realName != null and realName != ''">
+            AND realName LIKE CONCAT('%', #{realName}, '%')
+        </if>
+        <if test="role != null and role != ''">
+            AND role = #{role}
+        </if>
+        <if test="className != null and className != ''">
+            AND className = #{className}
+        </if>
+        <if test="major != null and major != ''">
+            AND major = #{major}
+        </if>
+    </select>
+
+    <insert id="addUser">
+        INSERT INTO user (username, password, role, createTime, realName, studentId, className, major, phone, email, avatar, bio, isDisabled) 
+        VALUES (#{username}, #{password}, #{role}, #{createTime}, #{realName}, #{studentId}, #{className}, #{major}, #{phone}, #{email}, #{avatar}, #{bio}, #{isDisabled})
+    </insert>
+
+    <update id="updateUser">
+        UPDATE user SET 
+            username = #{username},
+            role = #{role},
+            realName = #{realName, jdbcType=VARCHAR},
+            studentId = #{studentId, jdbcType=VARCHAR},
+            className = #{className, jdbcType=VARCHAR},
+            major = #{major, jdbcType=VARCHAR},
+            phone = #{phone, jdbcType=VARCHAR},
+            email = #{email, jdbcType=VARCHAR},
+            avatar = #{avatar, jdbcType=VARCHAR},
+            bio = #{bio, jdbcType=VARCHAR}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteUser">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
+
+    <update id="updateUserDisabledStatus">
+        UPDATE user SET isDisabled = #{isDisabled} WHERE id = #{id}
+    </update>
+
+    <select id="findOneByRole" resultMap="UserResultMap">
+        SELECT id, username, password, role, createTime, realName, studentId, className, major, phone, email, avatar, bio, isDisabled 
+        FROM user 
+        WHERE role = #{role} AND isDisabled = '否'
+        LIMIT 1
+    </select>
+
+</mapper>

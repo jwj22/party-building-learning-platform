@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ActivityParticipantMapper">
+
+    <insert id="insert" parameterType="com.mynote.entity.ActivityParticipant" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_participant (activityId, studentId, status, applyTime)
+        VALUES (#{activityId}, #{studentId}, #{status}, #{applyTime})
+    </insert>
+
+    <select id="selectByActivityIdAndStudentId" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT * FROM activity_participant
+        WHERE activityId = #{activityId} AND studentId = #{studentId}
+    </select>
+
+    <select id="countByActivityId" resultType="int">
+        SELECT COUNT(*) FROM activity_participant
+        WHERE activityId = #{activityId} AND status = '已通过'
+    </select>
+
+    <select id="selectByStudentId" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT * FROM activity_participant
+        WHERE studentId = #{studentId}
+    </select>
+
+    <select id="selectByStudentIdWithDetails" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT
+            ap.id,
+            ap.activityId,
+            ap.studentId,
+            ap.status,
+            ap.applyTime,
+            ap.reviewTime,
+            ap.reviewerId,
+            a.activityName,
+            a.posters,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM activity_participant ap
+        LEFT JOIN activity a ON ap.activityId = a.id
+        LEFT JOIN club c ON a.clubId = c.id
+        LEFT JOIN user u ON ap.studentId = u.id
+        WHERE ap.studentId = #{studentId}
+        ORDER BY ap.applyTime DESC
+    </select>
+
+    <select id="selectById" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT * FROM activity_participant
+        WHERE id = #{id}
+    </select>
+
+    <update id="update" parameterType="com.mynote.entity.ActivityParticipant">
+        UPDATE activity_participant
+        SET status = #{status}, reviewTime = #{reviewTime}, reviewerId = #{reviewerId}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByPresidentId" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT
+            ap.id,
+            ap.activityId,
+            ap.studentId,
+            ap.status,
+            ap.applyTime,
+            ap.reviewTime,
+            ap.reviewerId,
+            a.activityName,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM activity_participant ap
+        LEFT JOIN activity a ON ap.activityId = a.id
+        LEFT JOIN club c ON a.clubId = c.id
+        LEFT JOIN user u ON ap.studentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ap.status = #{status}
+        </if>
+        ORDER BY ap.applyTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByPresidentId" resultType="int">
+        SELECT COUNT(*)
+        FROM activity_participant ap
+        LEFT JOIN activity a ON ap.activityId = a.id
+        LEFT JOIN club c ON a.clubId = c.id
+        LEFT JOIN user u ON ap.studentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ap.status = #{status}
+        </if>
+    </select>
+
+    <select id="selectAll" resultType="com.mynote.entity.ActivityParticipant">
+        SELECT
+            ap.id,
+            ap.activityId,
+            ap.studentId,
+            ap.status,
+            ap.applyTime,
+            ap.reviewTime,
+            ap.reviewerId,
+            a.activityName,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM activity_participant ap
+        LEFT JOIN activity a ON ap.activityId = a.id
+        LEFT JOIN club c ON a.clubId = c.id
+        LEFT JOIN user u ON ap.studentId = u.id
+        WHERE 1=1
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ap.status = #{status}
+        </if>
+        ORDER BY ap.applyTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*)
+        FROM activity_participant ap
+        LEFT JOIN activity a ON ap.activityId = a.id
+        LEFT JOIN club c ON a.clubId = c.id
+        LEFT JOIN user u ON ap.studentId = u.id
+        WHERE 1=1
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ap.status = #{status}
+        </if>
+    </select>
+
+</mapper>
+

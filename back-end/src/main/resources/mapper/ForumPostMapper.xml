@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ForumPostMapper">
+
+    <select id="selectByClubId" resultType="com.mynote.entity.ForumPost">
+        SELECT
+            fp.id,
+            fp.clubId,
+            fp.studentId,
+            fp.title,
+            fp.content,
+            fp.viewCount,
+            fp.replyCount,
+            fp.likeCount,
+            fp.isTop,
+            fp.isEssence,
+            fp.createTime,
+            fp.images,
+            fp.video,
+            u.realName AS studentName,
+            c.clubName
+        FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE fp.clubId = #{clubId}
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+        ORDER BY fp.isTop DESC, fp.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByClubId" resultType="int">
+        SELECT COUNT(*) FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        WHERE fp.clubId = #{clubId}
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.ForumPost">
+        SELECT
+            fp.id,
+            fp.clubId,
+            fp.studentId,
+            fp.title,
+            fp.content,
+            fp.viewCount,
+            fp.replyCount,
+            fp.likeCount,
+            fp.isTop,
+            fp.isEssence,
+            fp.createTime,
+            fp.images,
+            fp.video,
+            u.realName AS studentName,
+            c.clubName
+        FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE fp.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.mynote.entity.ForumPost" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO forum_post (clubId, studentId, title, content, viewCount, replyCount, likeCount, isTop, isEssence, createTime, images, video)
+        VALUES (#{clubId}, #{studentId}, #{title}, #{content}, #{viewCount}, #{replyCount}, #{likeCount}, #{isTop}, #{isEssence}, #{createTime}, #{images}, #{video})
+    </insert>
+
+    <update id="updateViewCount" parameterType="java.lang.Integer">
+        UPDATE forum_post SET viewCount = viewCount + 1 WHERE id = #{id}
+    </update>
+
+    <update id="updateReplyCount" parameterType="java.lang.Integer">
+        UPDATE forum_post SET replyCount = replyCount + 1 WHERE id = #{id}
+    </update>
+
+    <update id="decreaseReplyCount" parameterType="java.lang.Integer">
+        UPDATE forum_post SET replyCount = replyCount - 1 WHERE id = #{id} AND replyCount > 0
+    </update>
+
+    <update id="updateLikeCount" parameterType="java.lang.Integer">
+        UPDATE forum_post SET likeCount = likeCount + 1 WHERE id = #{id}
+    </update>
+
+    <update id="decreaseLikeCount" parameterType="java.lang.Integer">
+        UPDATE forum_post SET likeCount = GREATEST(likeCount - 1, 0) WHERE id = #{id}
+    </update>
+
+    <select id="checkLike" resultType="int">
+        SELECT COUNT(*) FROM forum_like WHERE postId = #{postId} AND studentId = #{studentId}
+    </select>
+
+    <insert id="insertLike">
+        INSERT INTO forum_like (postId, studentId, createTime) VALUES (#{postId}, #{studentId}, NOW())
+    </insert>
+
+    <delete id="deleteLike">
+        DELETE FROM forum_like WHERE postId = #{postId} AND studentId = #{studentId}
+    </delete>
+
+    <select id="checkFavorite" resultType="int">
+        SELECT COUNT(*) FROM forum_favorite WHERE postId = #{postId} AND studentId = #{studentId}
+    </select>
+
+    <insert id="insertFavorite">
+        INSERT INTO forum_favorite (postId, studentId, createTime) VALUES (#{postId}, #{studentId}, NOW())
+    </insert>
+
+    <delete id="deleteFavorite">
+        DELETE FROM forum_favorite WHERE postId = #{postId} AND studentId = #{studentId}
+    </delete>
+
+    <!-- 管理端查询方法 -->
+    <select id="selectAll" resultType="com.mynote.entity.ForumPost">
+        SELECT
+            fp.id,
+            fp.clubId,
+            fp.studentId,
+            fp.title,
+            fp.content,
+            fp.viewCount,
+            fp.replyCount,
+            fp.likeCount,
+            fp.isTop,
+            fp.isEssence,
+            fp.createTime,
+            fp.images,
+            fp.video,
+            u.realName AS studentName,
+            c.clubName
+        FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+        ORDER BY fp.isTop DESC, fp.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+    </select>
+
+    <update id="update" parameterType="com.mynote.entity.ForumPost">
+        UPDATE forum_post
+        SET title = #{title},
+            content = #{content},
+            isTop = #{isTop},
+            isEssence = #{isEssence},
+            images = #{images},
+            video = #{video}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        DELETE FROM forum_post WHERE id = #{id}
+    </delete>
+
+    <!-- 负责人端查询方法 -->
+    <select id="selectByPresidentId" resultType="com.mynote.entity.ForumPost">
+        SELECT
+            fp.id,
+            fp.clubId,
+            fp.studentId,
+            fp.title,
+            fp.content,
+            fp.viewCount,
+            fp.replyCount,
+            fp.likeCount,
+            fp.isTop,
+            fp.isEssence,
+            fp.createTime,
+            fp.images,
+            fp.video,
+            u.realName AS studentName,
+            c.clubName
+        FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="clubId != null">
+            AND fp.clubId = #{clubId}
+        </if>
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+        ORDER BY fp.isTop DESC, fp.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByPresidentId" resultType="int">
+        SELECT COUNT(*) FROM forum_post fp
+        LEFT JOIN user u ON fp.studentId = u.id
+        LEFT JOIN club c ON fp.clubId = c.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="clubId != null">
+            AND fp.clubId = #{clubId}
+        </if>
+        <if test="title != null and title != ''">
+            AND fp.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fp.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fp.createTime &lt;= #{createTimeEnd}
+        </if>
+    </select>
+
+</mapper>
+

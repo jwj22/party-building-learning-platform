@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mynote.mapper.SystemConfigMapper">
+    
+    <!-- 按key查询配置 -->
+    <select id="findByKey" parameterType="string" resultType="com.mynote.entity.SystemConfig">
+        SELECT id, configKey, configValue, description, createTime FROM system_config WHERE configKey = #{configKey}
+    </select>
+    
+    <!-- 查询所有配置 -->
+    <select id="findAll" resultType="com.mynote.entity.SystemConfig">
+        SELECT id, configKey, configValue, description, createTime FROM system_config ORDER BY createTime DESC
+    </select>
+    
+    <!-- 新增配置 -->
+    <insert id="insert" parameterType="com.mynote.entity.SystemConfig" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO system_config (configKey, configValue, description, createTime) 
+        VALUES (#{configKey}, #{configValue}, #{description}, NOW())
+    </insert>
+    
+    <!-- 更新配置 -->
+    <update id="update" parameterType="com.mynote.entity.SystemConfig">
+        UPDATE system_config SET configValue = #{configValue}, description = #{description}
+        WHERE configKey = #{configKey}
+    </update>
+    
+    <!-- 删除配置 -->
+    <delete id="deleteByKey" parameterType="string">
+        DELETE FROM system_config WHERE configKey = #{configKey}
+    </delete>
+    
+</mapper>
+

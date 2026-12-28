@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ClubMemberMapper">
+
+    <insert id="insert">
+        INSERT INTO club_member (clubId, studentId, joinTime)
+        VALUES (#{clubId}, #{studentId}, NOW())
+    </insert>
+
+    <select id="checkExists" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM club_member
+        WHERE clubId = #{clubId} AND studentId = #{studentId}
+    </select>
+
+    <select id="selectByStudentId" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime,
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime,
+               cm.joinTime
+        FROM club_member cm
+        INNER JOIN club c ON cm.clubId = c.id
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE cm.studentId = #{studentId}
+        ORDER BY cm.joinTime DESC
+    </select>
+
+    <delete id="deleteByClubIdAndStudentId">
+        DELETE FROM club_member
+        WHERE clubId = #{clubId} AND studentId = #{studentId}
+    </delete>
+
+    <select id="selectByClubId" resultType="com.mynote.entity.User">
+        SELECT u.id, u.realName, u.className, u.major, u.avatar
+        FROM club_member cm
+        INNER JOIN user u ON cm.studentId = u.id
+        WHERE cm.clubId = #{clubId}
+        ORDER BY cm.joinTime ASC
+    </select>
+
+    <select id="selectMemberListByPresidentId" resultType="java.util.HashMap">
+        SELECT 
+            u.id as studentId,
+            u.studentId as studentIdNo,
+            u.realName as studentName,
+            u.className,
+            u.major,
+            CASE 
+                WHEN c.presidentId = u.id THEN '负责人'
+                ELSE '普通成员'
+            END as role,
+            ca.status as status,
+            COALESCE(cm.joinTime, ca.applyTime) as joinTime,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.id as applicationId,
+            c.id as clubId,
+            c.clubName
+        FROM club_application ca
+        INNER JOIN club c ON ca.clubId = c.id
+        INNER JOIN user u ON ca.studentId = u.id
+        LEFT JOIN club_member cm ON ca.clubId = cm.clubId AND ca.studentId = cm.studentId
+        WHERE c.presidentId = #{presidentId}
+        <if test="studentIdNo != null and studentIdNo != ''">
+            AND u.studentId LIKE CONCAT('%', #{studentIdNo}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="role != null and role != ''">
+            AND (CASE WHEN c.presidentId = u.id THEN '负责人' ELSE '普通成员' END) = #{role}
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+        ORDER BY COALESCE(cm.joinTime, ca.applyTime) DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countMemberListByPresidentId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM club_application ca
+        INNER JOIN club c ON ca.clubId = c.id
+        INNER JOIN user u ON ca.studentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="studentIdNo != null and studentIdNo != ''">
+            AND u.studentId LIKE CONCAT('%', #{studentIdNo}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="role != null and role != ''">
+            AND (CASE WHEN c.presidentId = u.id THEN '负责人' ELSE '普通成员' END) = #{role}
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+    </select>
+
+</mapper>
+

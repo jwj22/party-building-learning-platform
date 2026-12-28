@@ -1,0 +1,93 @@
+<!--pages/newsDetail/newsDetail.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <view wx:if="{{loading && !news.id}}" class="loading-wrapper">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{!news.id}}" class="error-wrapper">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">资讯不存在或未发布</text>
+    <button class="back-btn" bindtap="navigateBack">返回</button>
+  </view>
+
+  <view wx:else class="detail-container">
+    <!-- 头部信息 -->
+    <view class="detail-header">
+      <view class="header-background" wx:if="{{news.coverImage}}" style="background-image: url({{news.coverImage}})"></view>
+      <view class="header-content">
+        <view class="cover-section" wx:if="{{news.coverImage}}">
+          <image src="{{news.coverImage}}" class="news-cover" mode="aspectFill" bindtap="handlePreviewCover"></image>
+        </view>
+        <view class="cover-section" wx:else>
+          <view class="news-cover-placeholder">
+            <text class="placeholder-icon">📷</text>
+          </view>
+        </view>
+        <view class="header-info">
+          <text class="news-title">{{news.title}}</text>
+          <view class="header-meta">
+            <view class="meta-item" wx:if="{{news.clubName}}">
+              <text class="meta-label">板块：</text>
+              <text class="meta-value">{{news.clubName}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="status-tag status-{{news.statusType}}">{{news.status}}</text>
+            </view>
+          </view>
+          <view class="header-actions">
+            <button class="action-btn back-btn" bindtap="navigateBack">返回</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 内容区域 -->
+    <view class="detail-body">
+      <!-- 资讯内容 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">资讯内容</text>
+        </view>
+        <view class="section-content">
+          <view class="content-text">{{news.content}}</view>
+        </view>
+      </view>
+
+      <!-- 资讯信息 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">资讯信息</text>
+        </view>
+        <view class="section-content">
+          <view class="info-list">
+            <view class="info-item" wx:if="{{news.publisherName}}">
+              <text class="info-label">发布人：</text>
+              <text class="info-value">{{news.publisherName}}</text>
+            </view>
+            <view class="info-item" wx:if="{{news.formattedPublishTime}}">
+              <text class="info-label">发布时间：</text>
+              <text class="info-value">{{news.formattedPublishTime}}</text>
+            </view>
+            <view class="info-item" wx:if="{{news.formattedCreateTime}}">
+              <text class="info-label">创建时间：</text>
+              <text class="info-value">{{news.formattedCreateTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 封面图片 -->
+      <view class="section" wx:if="{{news.coverImage}}">
+        <view class="section-title">
+          <text class="title-text">封面图片</text>
+        </view>
+        <view class="section-content">
+          <view class="cover-image-section">
+            <image src="{{news.coverImage}}" class="cover-image-large" mode="aspectFit" bindtap="handlePreviewCover"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

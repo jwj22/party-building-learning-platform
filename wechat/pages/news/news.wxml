@@ -1,0 +1,122 @@
+<!--pages/news/news.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 板块选择 -->
+  <view class="club-select-section" wx:if="{{clubList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">选择板块</text>
+    </view>
+    <view class="club-tag-selector">
+      <view 
+        class="club-tag {{!selectedClubId ? 'active' : ''}}"
+        bindtap="handleClubTagClick"
+        data-club-id="null"
+      >
+        <text class="club-name">全部</text>
+      </view>
+      <view 
+        wx:for="{{clubList}}" 
+        wx:key="id"
+        class="club-tag {{selectedClubId === item.id ? 'active' : ''}}"
+        bindtap="handleClubTagClick"
+        data-club-id="{{item.id}}"
+      >
+        <text class="club-name">{{item.clubName}}</text>
+        <text class="club-category" wx:if="{{item.categoryName}}">{{item.categoryName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">资讯搜索</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索资讯标题" 
+            value="{{searchForm.title}}"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资讯列表 -->
+  <view class="news-section">
+    <view class="section-header">
+      <text class="section-title">资讯列表</text>
+      <text class="section-count" wx:if="{{total > 0}}">共{{total}}条</text>
+    </view>
+
+    <view wx:if="{{loading && newsList.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{newsList.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">📰</text>
+      <text class="empty-text">暂无资讯数据</text>
+      <text class="empty-tips">试试调整搜索条件</text>
+    </view>
+    
+    <view wx:else class="news-list">
+      <view wx:for="{{newsList}}" wx:key="id" class="news-item">
+        <view class="news-content">
+          <view class="news-cover" wx:if="{{item.coverImage}}" bindtap="handlePreviewCover" data-cover-image="{{item.coverImage}}">
+            <image src="{{item.coverImage}}" class="news-image" mode="aspectFill"></image>
+          </view>
+          <view class="news-cover-placeholder" wx:else>
+            <text class="placeholder-icon">📷</text>
+          </view>
+          <view class="news-info">
+            <view class="news-header">
+              <text class="news-title">{{item.title}}</text>
+              <view class="news-status-badge">
+                <text class="status-text status-{{item.statusType}}">{{item.status}}</text>
+              </view>
+            </view>
+            <view class="news-meta">
+              <view class="meta-item" wx:if="{{item.clubName}}">
+                <text class="meta-label">板块：</text>
+                <text class="meta-value">{{item.clubName}}</text>
+              </view>
+              <view class="meta-item" wx:if="{{item.publisherName}}">
+                <text class="meta-label">发布人：</text>
+                <text class="meta-value">{{item.publisherName}}</text>
+              </view>
+              <view class="meta-item" wx:if="{{item.formattedPublishTime}}">
+                <text class="meta-label">时间：</text>
+                <text class="meta-value">{{item.formattedPublishTime}}</text>
+              </view>
+            </view>
+            <view class="news-summary-wrapper" wx:if="{{item.content}}">
+              <text class="news-summary">{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="news-footer">
+          <button class="action-button detail-btn" bindtap="handleViewDetail" data-news="{{item}}">
+            查看详情
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loading && newsList.length > 0}}" class="loading-more">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <view wx:if="{{newsList.length >= total && newsList.length > 0}}" class="no-more">
+      <text class="no-more-text">没有更多了</text>
+    </view>
+  </view>
+</scroll-view>

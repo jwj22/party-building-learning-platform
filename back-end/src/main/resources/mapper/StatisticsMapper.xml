@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mynote.mapper.StatisticsMapper">
+
+    <!-- 通用查询条件（用于有 GROUP BY 的查询） -->
+    <sql id="commonWhere">
+        <if test="startDate != null and startDate != ''">
+            AND DATE(ar.startTime) <![CDATA[ >= ]]> #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND DATE(ar.startTime) <![CDATA[ <= ]]> #{endDate}
+        </if>
+        <if test="bankId != null">
+            AND ar.bankId = #{bankId}
+        </if>
+        <if test="userId != null">
+            AND ar.userId = #{userId}
+        </if>
+    </sql>
+
+    <!-- 总览统计：使用多个独立子查询，避免 ONLY_FULL_GROUP_BY 限制 -->
+    <select id="selectOverview" resultType="com.mynote.dto.statistics.OverviewDTO">
+        SELECT
+        (SELECT COUNT(DISTINCT userId) FROM answer_record WHERE status = 1
+        <if test="startDate != null and startDate != ''"> AND DATE(startTime) <![CDATA[ >= ]]> #{startDate}</if>
+        <if test="endDate != null and endDate != ''"> AND DATE(startTime) <![CDATA[ <= ]]> #{endDate}</if>
+        <if test="bankId != null"> AND bankId = #{bankId}</if>
+        <if test="userId != null"> AND userId = #{userId}</if>
+        ) AS totalUsers,
+        (SELECT COUNT(id) FROM answer_record WHERE status = 1
+        <if test="startDate != null and startDate != ''"> AND DATE(startTime) <![CDATA[ >= ]]> #{startDate}</if>
+        <if test="endDate != null and endDate != ''"> AND DATE(startTime) <![CDATA[ <= ]]> #{endDate}</if>
+        <if test="bankId != null"> AND bankId = #{bankId}</if>
+        <if test="userId != null"> AND userId = #{userId}</if>
+        ) AS totalSubmits,
+        (SELECT AVG(userScore * 1.0 / totalScore) FROM answer_record WHERE status = 1
+        <if test="startDate != null and startDate != ''"> AND DATE(startTime) <![CDATA[ >= ]]> #{startDate}</if>
+        <if test="endDate != null and endDate != ''"> AND DATE(startTime) <![CDATA[ <= ]]> #{endDate}</if>
+        <if test="bankId != null"> AND bankId = #{bankId}</if>
+        <if test="userId != null"> AND userId = #{userId}</if>
+        ) AS avgScoreRate,
+        (SELECT AVG(ad.isCorrect) FROM answer_detail ad
+        JOIN answer_record ar ON ad.recordId = ar.id
+        WHERE ar.status = 1
+        <if test="startDate != null and startDate != ''"> AND DATE(ar.startTime) <![CDATA[ >= ]]> #{startDate}</if>
+        <if test="endDate != null and endDate != ''"> AND DATE(ar.startTime) <![CDATA[ <= ]]> #{endDate}</if>
+        <if test="bankId != null"> AND ar.bankId = #{bankId}</if>
+        <if test="userId != null"> AND ar.userId = #{userId}</if>
+        ) AS avgAccuracy
+    </select>
+
+    <!-- 每日趋势 -->
+    <select id="selectDailyTrend" resultType="com.mynote.dto.statistics.TrendItemDTO">
+        SELECT
+        DATE(ar.startTime) AS date,
+        COUNT(ar.id) AS submitCount,
+        AVG(ad.isCorrect) AS accuracy
+        FROM answer_record ar
+        LEFT JOIN answer_detail ad ON ar.id = ad.recordId
+        WHERE ar.status = 1
+        <include refid="commonWhere"/>
+        GROUP BY DATE(ar.startTime)
+        ORDER BY date DESC
+        LIMIT 30
+    </select>
+
+    <!-- 题型正确率 -->
+    <select id="selectTypeAccuracy" resultType="com.mynote.dto.statistics.TypeAccuracyDTO">
+        SELECT
+        AVG(CASE WHEN q.type = 1 THEN ad.isCorrect ELSE NULL END) AS singleAccuracy,
+        AVG(CASE WHEN q.type = 2 THEN ad.isCorrect ELSE NULL END) AS multiAccuracy,
+        AVG(CASE WHEN q.type = 3 THEN ad.isCorrect ELSE NULL END) AS judgeAccuracy
+        FROM answer_detail ad
+        INNER JOIN question q ON ad.questionId = q.id
+        INNER JOIN answer_record ar ON ad.recordId = ar.id
+        WHERE ar.status = 1
+        <include refid="commonWhere"/>
+    </select>
+
+    <!-- 各题库平均得分 -->
+    <select id="selectBankStats" resultType="com.mynote.dto.statistics.BankStatDTO">
+        SELECT
+        qb.name AS bankName,
+        AVG(ar.userScore) AS avgScore,
+        AVG(ar.totalScore) AS maxScore
+        FROM answer_record ar
+        INNER JOIN question_bank qb ON ar.bankId = qb.id
+        WHERE ar.status = 1
+        <include refid="commonWhere"/>
+        GROUP BY ar.bankId
+        ORDER BY avgScore DESC
+    </select>
+
+    <!-- 学生排行列表（分页） -->
+    <select id="selectRankList" resultType="com.mynote.dto.statistics.RankItemDTO">
+        SELECT
+        u.id AS userId,
+        u.username,
+        COUNT(ar.id) AS submitCount,
+        AVG(ad.isCorrect) AS accuracy,
+        SUM(ar.userScore) AS totalScore,
+        AVG(ar.userScore) AS avgScore
+        FROM user u
+        INNER JOIN answer_record ar ON u.id = ar.userId
+        LEFT JOIN answer_detail ad ON ar.id = ad.recordId
+        WHERE ar.status = 1
+        <include refid="commonWhere"/>
+        GROUP BY u.id
+        ORDER BY avgScore DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 学生排行总数 -->
+    <select id="countRankList" resultType="java.lang.Long">
+        SELECT COUNT(DISTINCT ar.userId)
+        FROM answer_record ar
+        WHERE ar.status = 1
+        <include refid="commonWhere"/>
+    </select>
+</mapper>

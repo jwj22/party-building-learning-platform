@@ -1,0 +1,97 @@
+<!--pages/mine/mine.wxml-->
+<scroll-view scroll-y class="scroll-container">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <view class="user-header">
+      <view class="user-avatar">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.realName || userInfo.username || '未设置'}}</text>
+        <text class="user-id" wx:if="{{userInfo.userId}}">{{userInfo.userId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人设置 -->
+  <view class="function-section">
+    <view class="category-title">个人设置</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="navigateToChangePassword">
+        <view class="function-icon">🔐</view>
+        <text class="function-text">修改密码</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToChangeProfile">
+        <view class="function-icon">✏️</view>
+        <text class="function-text">修改个人信息</text>
+        <text class="function-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 板块相关 -->
+  <view class="function-section">
+    <view class="category-title">板块相关</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="navigateToClubList">
+        <view class="function-icon">🏢</view>
+        <text class="function-text">板块一览</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToClubApplication">
+        <view class="function-icon">📝</view>
+        <text class="function-text">加入板块申请</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToMyClubs">
+        <view class="function-icon">👥</view>
+        <text class="function-text">我的板块</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToClubEstablishment">
+        <view class="function-icon">➕</view>
+        <text class="function-text">板块成立申请</text>
+        <text class="function-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动与内容 -->
+  <view class="function-section">
+    <view class="category-title">活动与内容</view>
+    <view class="function-list">
+      <view class="function-item" bindtap="navigateToActivityList">
+        <view class="function-icon">🎯</view>
+        <text class="function-text">活动一览</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToForum">
+        <view class="function-icon">💬</view>
+        <text class="function-text">板块论坛</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToNews">
+        <view class="function-icon">📰</view>
+        <text class="function-text">党建知识学习</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToAnnouncement">
+        <view class="function-icon">📣</view>
+        <text class="function-text">公告列表</text>
+        <text class="function-arrow">></text>
+      </view>
+      <view class="function-item" bindtap="navigateToMyReplies">
+        <view class="function-icon">💭</view>
+        <text class="function-text">我的评论</text>
+        <text class="function-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 安全退出按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">安全退出</button>
+  </view>
+</scroll-view>
+

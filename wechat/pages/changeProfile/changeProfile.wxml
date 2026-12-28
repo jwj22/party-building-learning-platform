@@ -1,0 +1,149 @@
+<!--pages/changeProfile/changeProfile.wxml-->
+<scroll-view scroll-y class="container">
+  <view class="form-box">
+    <view class="form-header">
+      <text class="title">修改个人信息</text>
+      <text class="subtitle">管理您的个人信息，包括头像、姓名、学号、班级、专业、联系方式和个人简介等</text>
+    </view>
+
+    <!-- 头像区域 -->
+    <view class="avatar-section">
+      <view class="avatar-container">
+        <image wx:if="{{profileForm.avatar}}" class="avatar-img" src="{{profileForm.avatar}}" mode="aspectFill"></image>
+        <text wx:else class="avatar-placeholder">👤</text>
+      </view>
+      <view class="avatar-actions">
+        <button class="avatar-btn" bindtap="handleChooseAvatar">更换头像</button>
+        <button wx:if="{{profileForm.avatar}}" class="avatar-btn remove-btn" bindtap="handleRemoveAvatar">删除头像</button>
+      </view>
+    </view>
+
+    <form bindsubmit="handleSubmit">
+      <!-- 基本信息 -->
+      <view class="form-section">
+        <view class="section-title">基本信息</view>
+        
+        <view class="form-item">
+          <view class="label">姓名</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="realName" 
+            placeholder="请输入真实姓名"
+            value="{{profileForm.realName}}"
+            bindinput="handleRealNameInput"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="label">学号</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="studentId" 
+            placeholder="请输入学号"
+            value="{{profileForm.studentId}}"
+            bindinput="handleStudentIdInput"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="label">班级</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="className" 
+            placeholder="请输入班级"
+            value="{{profileForm.className}}"
+            bindinput="handleClassNameInput"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="label">专业</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="major" 
+            placeholder="请输入专业"
+            value="{{profileForm.major}}"
+            bindinput="handleMajorInput"
+          />
+        </view>
+      </view>
+
+      <!-- 联系信息 -->
+      <view class="form-section">
+        <view class="section-title">联系信息</view>
+        
+        <view class="form-item">
+          <view class="label">电话</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="phone" 
+            placeholder="请输入电话号码"
+            value="{{profileForm.phone}}"
+            bindinput="handlePhoneInput"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="label">邮箱</view>
+          <input 
+            class="input" 
+            type="text" 
+            name="email" 
+            placeholder="请输入邮箱地址"
+            value="{{profileForm.email}}"
+            bindinput="handleEmailInput"
+          />
+        </view>
+      </view>
+
+      <!-- 个人简介 -->
+      <view class="form-section">
+        <view class="section-title">个人简介</view>
+        
+        <view class="form-item">
+          <view class="label">个人介绍</view>
+          <textarea 
+            class="textarea" 
+            name="bio" 
+            placeholder="请输入个人介绍（不超过500个字符）"
+            value="{{profileForm.bio}}"
+            bindinput="handleBioInput"
+            maxlength="500"
+            auto-height
+          ></textarea>
+          <view class="char-count">{{bioLength}}/500</view>
+        </view>
+      </view>
+
+      <!-- 按钮组 -->
+      <view class="button-group">
+        <button 
+          class="submit-btn" 
+          form-type="submit"
+          loading="{{isLoading}}"
+          disabled="{{isLoading}}"
+        >
+          {{isLoading ? '保存中...' : '保存修改'}}
+        </button>
+        <button 
+          class="reset-btn" 
+          bindtap="handleReset"
+          disabled="{{isLoading}}"
+        >
+          重置
+        </button>
+      </view>
+    </form>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-message" wx:if="{{errorMessage}}">
+    {{errorMessage}}
+  </view>
+</scroll-view>
+

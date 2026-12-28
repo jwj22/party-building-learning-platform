@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mynote.mapper.ClubMapper">
+
+    <select id="getClubList" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime, 
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime
+        FROM club c
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="categoryId != null and categoryId != ''">
+            AND c.categoryId = #{categoryId}
+        </if>
+        <if test="presidentId != null">
+            AND c.presidentId = #{presidentId}
+        </if>
+        <if test="status != null and status != ''">
+            AND c.status = #{status}
+        </if>
+        ORDER BY c.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="getClubListCount" resultType="int">
+        SELECT COUNT(*) FROM club c
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="categoryId != null and categoryId != ''">
+            AND c.categoryId = #{categoryId}
+        </if>
+        <if test="presidentId != null">
+            AND c.presidentId = #{presidentId}
+        </if>
+        <if test="status != null and status != ''">
+            AND c.status = #{status}
+        </if>
+    </select>
+
+    <insert id="addClub" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO club (clubName, categoryId, logo, description, foundingTime, presidentId, status, createTime)
+        VALUES (#{clubName}, #{categoryId}, #{logo}, #{description}, #{foundingTime}, #{presidentId}, #{status}, NOW())
+    </insert>
+
+    <update id="updateClub">
+        UPDATE club SET
+        clubName = #{clubName},
+        categoryId = #{categoryId},
+        logo = #{logo},
+        description = #{description},
+        foundingTime = #{foundingTime},
+        presidentId = #{presidentId}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateClubStatus">
+        UPDATE club SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteClub">
+        DELETE FROM club WHERE id = #{id}
+    </delete>
+
+    <select id="getClubById" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime, 
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime
+        FROM club c
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="selectForStudent" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime,
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime
+        FROM club c
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE c.status = '正常'
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="categoryId != null">
+            AND c.categoryId = #{categoryId}
+        </if>
+        <if test="presidentName != null and presidentName != ''">
+            AND u.realName LIKE CONCAT('%', #{presidentName}, '%')
+        </if>
+        ORDER BY c.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countForStudent" resultType="long">
+        SELECT COUNT(*) FROM club c
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE c.status = '正常'
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="categoryId != null">
+            AND c.categoryId = #{categoryId}
+        </if>
+        <if test="presidentName != null and presidentName != ''">
+            AND u.realName LIKE CONCAT('%', #{presidentName}, '%')
+        </if>
+    </select>
+
+    <select id="selectById" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime,
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime
+        FROM club c
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="selectByPresidentId" resultType="com.mynote.entity.Club">
+        SELECT c.id, c.clubName, c.categoryId, cc.categoryName, c.logo, c.description, c.foundingTime,
+               c.presidentId, u.realName as presidentName, u.phone as presidentPhone, c.status, c.createTime
+        FROM club c
+        LEFT JOIN club_category cc ON c.categoryId = cc.id
+        LEFT JOIN user u ON c.presidentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        LIMIT 1
+    </select>
+
+</mapper>
+

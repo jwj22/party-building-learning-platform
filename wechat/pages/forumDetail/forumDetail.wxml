@@ -1,0 +1,108 @@
+<!--pages/forumDetail/forumDetail.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <view wx:if="{{loading && !post.id}}" class="loading-wrapper">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{!post.id}}" class="error-wrapper">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">帖子不存在或已删除</text>
+    <button class="back-btn" bindtap="navigateBack">返回</button>
+  </view>
+
+  <view wx:else class="detail-container">
+    <!-- 帖子内容 -->
+    <view class="post-card">
+      <view class="post-header">
+        <view class="post-title-section">
+          <text class="post-title">
+            <text class="tag tag-top" wx:if="{{post.isTop === '是'}}">置顶</text>
+            <text class="tag tag-essence" wx:if="{{post.isEssence === '是'}}">精华</text>
+            {{post.title}}
+          </text>
+        </view>
+        <view class="post-meta">
+          <text class="meta-item">👤 {{post.studentName}}</text>
+          <text class="meta-item">🕐 {{formatDateTime(post.createTime)}}</text>
+          <text class="meta-item">👁 {{post.viewCount}}</text>
+          <text class="meta-item">💬 {{post.replyCount}}</text>
+          <text class="meta-item">👍 {{post.likeCount}}</text>
+        </view>
+      </view>
+      <view class="post-content">
+        <text class="content-text">{{post.content}}</text>
+        <!-- 图片展示 -->
+        <view wx:if="{{imageList.length > 0}}" class="post-images">
+          <image
+            wx:for="{{imageList}}"
+            wx:key="*this"
+            src="{{item}}"
+            class="image-item"
+            mode="aspectFill"
+            bindtap="handlePreviewImage"
+            data-index="{{index}}"
+          />
+        </view>
+        <!-- 视频展示 -->
+        <view wx:if="{{post.video}}" class="post-video">
+          <video src="{{post.video}}" controls class="video-player" />
+        </view>
+      </view>
+      <view class="post-actions">
+        <button
+          class="action-btn {{post.isLiked ? 'liked' : ''}}"
+          bindtap="handleLike"
+          loading="{{likeLoading}}"
+        >
+          {{post.isLiked ? '已点赞' : '点赞'}}
+        </button>
+        <button
+          class="action-btn {{post.isFavorited ? 'favorited' : ''}}"
+          bindtap="handleFavorite"
+          loading="{{favoriteLoading}}"
+        >
+          {{post.isFavorited ? '已收藏' : '收藏'}}
+        </button>
+        <button class="action-btn back-btn" bindtap="navigateBack">返回</button>
+      </view>
+    </view>
+
+    <!-- 回复区域 -->
+    <view class="reply-section">
+      <view class="section-title">
+        <text>回复 ({{replies.length}})</text>
+      </view>
+      <view class="reply-form">
+        <textarea
+          class="reply-textarea"
+          placeholder="请输入回复内容..."
+          value="{{replyForm.content}}"
+          maxlength="2000"
+          bindinput="onReplyContentInput"
+        />
+        <button class="reply-submit-btn" bindtap="handleReplySubmit" loading="{{replyLoading}}">发表回复</button>
+      </view>
+      <view class="reply-list">
+        <view wx:if="{{replies.length === 0}}" class="no-reply">
+          <text class="empty-icon">💭</text>
+          <text class="empty-text">暂无回复</text>
+        </view>
+        <view wx:else>
+          <view wx:for="{{replies}}" wx:key="id" class="reply-item">
+            <view class="reply-header">
+              <view class="reply-author-info">
+                <image src="{{item.avatar || defaultAvatar}}" class="reply-avatar" mode="aspectFill" />
+                <text class="reply-author">{{item.studentName}}</text>
+              </view>
+              <text class="reply-time">{{formatDateTime(item.createTime)}}</text>
+            </view>
+            <view class="reply-content">
+              <text>{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

@@ -1,0 +1,122 @@
+<!--pages/myClubs/myClubs.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">我的板块</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索板块名称" 
+            value="{{searchForm.clubName}}"
+            data-field="clubName"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="search-row">
+        <view class="search-item">
+          <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+            <view class="picker-view">
+              <text class="picker-text">{{statusIndex >= 0 && statusOptions[statusIndex] ? statusOptions[statusIndex].label : '选择板块状态'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 板块列表 -->
+  <view class="club-section">
+    <view class="section-header">
+      <text class="section-title">已加入的板块</text>
+      <text class="section-count" wx:if="{{filteredClubs.length > 0}}">共{{filteredClubs.length}}个</text>
+    </view>
+
+    <view wx:if="{{loading && clubs.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{clubs.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无已加入的板块</text>
+      <text class="empty-tips">加入你应该加入的板块</text>
+    </view>
+    
+    <view wx:elif="{{filteredClubs.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">没有找到符合条件的板块</text>
+      <text class="empty-tips">试试调整搜索条件</text>
+    </view>
+    
+    <view wx:else class="club-list">
+      <view wx:for="{{filteredClubs}}" wx:key="id" class="club-item">
+        <view class="club-image-wrapper">
+          <image src="{{item.logo || defaultLogo}}" class="club-image" mode="aspectFill"></image>
+          <view class="club-status-badge status-{{item.statusType}}">
+            <text class="status-text">{{item.status}}</text>
+          </view>
+        </view>
+        <view class="club-content">
+          <view class="club-header">
+            <text class="club-name">{{item.clubName}}</text>
+          </view>
+          <view class="club-info">
+            <view class="info-item">
+              <text class="info-label">分类：</text>
+              <text class="info-value">{{item.categoryName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">负责人：</text>
+              <text class="info-value">{{item.presidentName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">我的角色：</text>
+              <text class="info-value role-{{item.roleClass}}">
+                {{item.roleText}}
+              </text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">加入时间：</text>
+              <text class="info-value">{{item.formattedJoinTime}}</text>
+            </view>
+          </view>
+          <view class="club-description-wrapper" wx:if="{{item.description}}">
+            <text class="club-description">{{item.description}}</text>
+          </view>
+          <view class="club-actions">
+            <button class="action-button detail-btn" bindtap="handleViewDetail" data-club="{{item}}" catchtap="true">查看详情</button>
+            <button 
+              wx:if="{{item.isPresidentFlag}}"
+              class="action-button manage-btn" 
+              bindtap="handleManage" 
+              data-club="{{item}}"
+              catchtap="true"
+            >
+              管理入口
+            </button>
+            <button 
+              wx:if="{{!item.isPresidentFlag}}"
+              class="action-button quit-btn" 
+              bindtap="handleQuit" 
+              data-club="{{item}}"
+              catchtap="true"
+            >
+              退出板块
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,407 @@
+/* pages/myReplies/myReplies.wxss */
+page {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #f7f7f7;
+}
+
+.scroll-container {
+  width: 100%;
+  height: 100vh;
+  background: #f7f7f7;
+  box-sizing: border-box;
+}
+
+/* 搜索区域 */
+.search-section {
+  background: white;
+  margin-bottom: 20rpx;
+  padding: 0 0 30rpx 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.search-header {
+  padding: 30rpx 30rpx 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.search-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.search-form {
+  padding: 20rpx 30rpx 0 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-item {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.search-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #f7f7f7;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.search-input::placeholder {
+  color: #999;
+}
+
+.picker-view {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #f7f7f7;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.search-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  font-weight: 500;
+}
+
+.reset-btn {
+  background: #f7f7f7;
+  color: #666;
+}
+
+/* 评论列表区域 */
+.reply-section {
+  padding: 0 30rpx 30rpx 30rpx;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 20rpx 0;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reply-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 评论卡片 */
+.reply-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 帖子信息区域 */
+.post-info-section {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.post-header {
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.post-title-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.post-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1e3a8a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-images {
+  position: relative;
+  width: 100%;
+  max-width: 300rpx;
+  height: 150rpx;
+}
+
+.post-image-item {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-image-more {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+}
+
+.more-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 评论内容区域 */
+.reply-info-section {
+  margin-bottom: 20rpx;
+}
+
+.reply-content-text {
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+
+.reply-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.reply-content {
+  font-size: 28rpx;
+  color: #333;
+  word-break: break-word;
+}
+
+.reply-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.meta-icon {
+  font-size: 24rpx;
+}
+
+.meta-text {
+  font-size: 24rpx;
+}
+
+/* 操作按钮 */
+.reply-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.action-button {
+  flex: 1;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.action-button::after {
+  border: none;
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  font-weight: 500;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  color: white;
+  font-weight: 500;
+}
+
+/* 分页 */
+.pagination-wrapper {
+  margin-top: 30rpx;
+  padding: 20rpx 0;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.page-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+  background: #f7f7f7;
+  color: #333;
+}
+
+.page-btn::after {
+  border: none;
+}
+
+.page-btn[disabled] {
+  background: #f0f0f0;
+  color: #ccc;
+}
+
+.prev-btn {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+}
+
+.page-info {
+  flex: 1;
+  text-align: center;
+}
+
+.page-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 加载状态 */
+.loading-wrapper,
+.empty-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 20rpx;
+  gap: 20rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.empty-tips {
+  font-size: 24rpx;
+  color: #999;
+}

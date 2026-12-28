@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ActivityMapper">
+
+    <select id="selectByClubId" parameterType="java.lang.Integer" resultType="com.mynote.entity.Activity">
+        SELECT
+            a.id,
+            a.clubId,
+            a.activityName,
+            a.activityType,
+            a.description,
+            a.startTime,
+            a.endTime,
+            a.location,
+            a.participantLimit,
+            a.posters,
+            a.status,
+            a.rejectReason,
+            a.createTime,
+            c.clubName
+        FROM activity a
+        LEFT JOIN club c ON a.clubId = c.id
+        WHERE a.clubId = #{clubId}
+        ORDER BY a.startTime DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.Activity">
+        SELECT
+            a.id,
+            a.clubId,
+            a.activityName,
+            a.activityType,
+            a.description,
+            a.startTime,
+            a.endTime,
+            a.location,
+            a.participantLimit,
+            a.posters,
+            a.status,
+            a.rejectReason,
+            a.createTime,
+            c.clubName
+        FROM activity a
+        LEFT JOIN club c ON a.clubId = c.id
+        WHERE a.id = #{id}
+    </select>
+
+    <select id="getActivityList" resultType="com.mynote.entity.Activity">
+        SELECT
+            a.id,
+            a.clubId,
+            a.activityName,
+            a.activityType,
+            a.description,
+            a.startTime,
+            a.endTime,
+            a.location,
+            a.participantLimit,
+            a.posters,
+            a.status,
+            a.rejectReason,
+            a.createTime,
+            c.clubName
+        FROM activity a
+        LEFT JOIN club c ON a.clubId = c.id
+        WHERE 1=1
+        <if test="clubId != null">
+            AND a.clubId = #{clubId}
+        </if>
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="activityType != null and activityType != ''">
+            AND a.activityType = #{activityType}
+        </if>
+        <if test="status != null and status != ''">
+            AND a.status = #{status}
+        </if>
+        <if test="startTimeBegin != null and startTimeBegin != ''">
+            AND a.startTime >= #{startTimeBegin}
+        </if>
+        <if test="startTimeEnd != null and startTimeEnd != ''">
+            AND a.startTime &lt;= #{startTimeEnd}
+        </if>
+        ORDER BY a.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="getActivityListCount" resultType="int">
+        SELECT COUNT(*) FROM activity a
+        WHERE 1=1
+        <if test="clubId != null">
+            AND a.clubId = #{clubId}
+        </if>
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="activityType != null and activityType != ''">
+            AND a.activityType = #{activityType}
+        </if>
+        <if test="status != null and status != ''">
+            AND a.status = #{status}
+        </if>
+        <if test="startTimeBegin != null and startTimeBegin != ''">
+            AND a.startTime >= #{startTimeBegin}
+        </if>
+        <if test="startTimeEnd != null and startTimeEnd != ''">
+            AND a.startTime &lt;= #{startTimeEnd}
+        </if>
+    </select>
+
+    <insert id="insert" parameterType="com.mynote.entity.Activity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity (clubId, activityName, activityType, description, startTime, endTime, location, participantLimit, posters, status, createTime)
+        VALUES (#{clubId}, #{activityName}, #{activityType}, #{description}, #{startTime}, #{endTime}, #{location}, #{participantLimit}, #{posters}, #{status}, #{createTime})
+    </insert>
+
+    <update id="update" parameterType="com.mynote.entity.Activity">
+        UPDATE activity
+        SET activityName = #{activityName}, activityType = #{activityType}, description = #{description}, startTime = #{startTime},
+            endTime = #{endTime}, location = #{location}, participantLimit = #{participantLimit}, posters = #{posters}, status = #{status},
+            rejectReason = #{rejectReason}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE activity SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <update id="updateStatusAndRejectReason">
+        UPDATE activity SET status = #{status}, rejectReason = #{rejectReason} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM activity WHERE id = #{id}
+    </delete>
+
+    <select id="selectByStudentIdAndStatus" resultType="com.mynote.entity.Activity">
+        SELECT
+            a.id,
+            a.clubId,
+            a.activityName,
+            a.activityType,
+            a.description,
+            a.startTime,
+            a.endTime,
+            a.location,
+            a.participantLimit,
+            a.posters,
+            a.status,
+            a.rejectReason,
+            a.createTime,
+            c.clubName
+        FROM activity a
+        INNER JOIN club_member cm ON a.clubId = cm.clubId
+        LEFT JOIN club c ON a.clubId = c.id
+        WHERE cm.studentId = #{studentId}
+        AND a.status IN ('已通过', '进行中')
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="activityType != null and activityType != ''">
+            AND a.activityType = #{activityType}
+        </if>
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="startTimeBegin != null and startTimeBegin != ''">
+            AND a.startTime >= #{startTimeBegin}
+        </if>
+        <if test="startTimeEnd != null and startTimeEnd != ''">
+            AND a.startTime &lt;= #{startTimeEnd}
+        </if>
+        ORDER BY a.startTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="selectByStudentIdAndStatusCount" resultType="int">
+        SELECT COUNT(*)
+        FROM activity a
+        INNER JOIN club_member cm ON a.clubId = cm.clubId
+        LEFT JOIN club c ON a.clubId = c.id
+        WHERE cm.studentId = #{studentId}
+        AND a.status IN ('已通过', '进行中')
+        <if test="activityName != null and activityName != ''">
+            AND a.activityName LIKE CONCAT('%', #{activityName}, '%')
+        </if>
+        <if test="activityType != null and activityType != ''">
+            AND a.activityType = #{activityType}
+        </if>
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="startTimeBegin != null and startTimeBegin != ''">
+            AND a.startTime >= #{startTimeBegin}
+        </if>
+        <if test="startTimeEnd != null and startTimeEnd != ''">
+            AND a.startTime &lt;= #{startTimeEnd}
+        </if>
+    </select>
+
+</mapper>
+

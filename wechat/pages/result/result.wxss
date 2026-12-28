@@ -1,0 +1,28 @@
+/* pages/result/result.wxss */
+.result-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.result-card {
+  text-align: center;
+  padding: 60rpx;
+}
+.score {
+  font-size: 80rpx;
+  color: #07c160;
+  margin: 30rpx 0;
+}
+.grade {
+  font-size: 40rpx;
+  margin: 20rpx 0 60rpx;
+}
+.btn-outline {
+  background-color: #fff;
+  border: 1px solid #07c160;
+  color: #07c160;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  padding: 20rpx;
+  margin-top: 20rpx;
+}

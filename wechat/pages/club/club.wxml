@@ -1,0 +1,129 @@
+<!--pages/club/club.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">板块搜索</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索板块名称" 
+            value="{{searchForm.clubName}}"
+            data-field="clubName"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索负责人" 
+            value="{{searchForm.presidentName}}"
+            data-field="presidentName"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="category-filter-section">
+        <view class="filter-label">分类筛选：</view>
+        <view class="filter-buttons">
+          <view 
+            class="filter-button {{!searchForm.categoryId ? 'active' : ''}}"
+            bindtap="onCategorySelect"
+            data-category-id=""
+          >
+            全部
+          </view>
+          <view 
+            wx:for="{{categories}}" 
+            wx:key="id"
+            class="filter-button {{searchForm.categoryId === item.id ? 'active' : ''}}"
+            bindtap="onCategorySelect"
+            data-category-id="{{item.id}}"
+          >
+            {{item.categoryName}}
+          </view>
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 板块列表 -->
+  <view class="club-section">
+    <view class="section-header">
+      <text class="section-title">板块列表</text>
+      <text class="section-count" wx:if="{{total > 0}}">共{{total}}个</text>
+    </view>
+
+    <view wx:if="{{loading && clubs.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{clubs.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">🏛️</text>
+      <text class="empty-text">暂无板块数据</text>
+      <text class="empty-tips">试试调整搜索条件</text>
+    </view>
+    
+    <view wx:else class="club-list">
+      <view wx:for="{{clubs}}" wx:key="id" class="club-item" bindtap="handleViewDetail" data-club="{{item}}">
+        <view class="club-image-wrapper">
+          <image src="{{item.logo || defaultLogo}}" class="club-image" mode="aspectFill"></image>
+          <view class="club-status-badge">
+            <text class="status-text">正常</text>
+          </view>
+        </view>
+        <view class="club-content">
+          <view class="club-header">
+            <text class="club-name">{{item.clubName}}</text>
+          </view>
+          <view class="club-info">
+            <view class="info-item">
+              <text class="info-label">分类：</text>
+              <text class="info-value">{{item.categoryName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">负责人：</text>
+              <text class="info-value">{{item.presidentName}}</text>
+            </view>
+          </view>
+          <view class="club-description-wrapper" wx:if="{{item.description}}">
+            <text class="club-description">{{item.description}}</text>
+          </view>
+          <view class="club-actions">
+            <button class="action-button detail-btn" bindtap="handleViewDetail" data-club="{{item}}" catchtap="true">查看详情</button>
+            <button 
+              class="action-button apply-btn {{isAlreadyApplied(item.id) ? 'disabled' : ''}}" 
+              bindtap="handleApply" 
+              data-club="{{item}}"
+              catchtap="true"
+              disabled="{{isAlreadyApplied(item.id)}}"
+            >
+              {{isAlreadyApplied(item.id) ? '已申请' : '申请加入'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loading && clubs.length > 0}}" class="loading-more">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <view wx:if="{{clubs.length >= total && clubs.length > 0}}" class="no-more">
+      <text class="no-more-text">没有更多了</text>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,16 @@
+<!-- pages/result/result.wxml -->
+<view class="container">
+  <view class="result-card">
+    <view class="score-wrapper">
+      <text class="score-label">本次得分</text>
+      <view class="score-number">
+        <text class="score-value">{{userScore}}</text>
+        <text class="score-divider">/</text>
+        <text class="score-total">{{totalScore}}</text>
+      </view>
+    </view>
+    <view class="grade">{{gradeText}}</view>
+    <button class="btn-primary" bindtap="viewDetail">查看错题集</button>
+    <button class="btn-outline" bindtap="backToHome">返回首页</button>
+  </view>
+</view>

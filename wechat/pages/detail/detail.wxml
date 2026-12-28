@@ -1,0 +1,38 @@
+<!--pages/detail/detail.wxml-->
+<view class="page">
+  <view class="header">
+    <text class="title">答题详情</text>
+    <text class="subtitle">错题集 · 答案解析</text>
+  </view>
+
+  <scroll-view class="list" scroll-y enhanced show-scrollbar="{{false}}">
+    <block wx:if="{{detailList.length > 0}}">
+      <view class="card" wx:for="{{detailList}}" wx:key="questionId">
+        <view class="card-header">
+          <text class="q-num">第{{index+1}}题</text>
+          <view class="status-badge {{item.isCorrect ? 'correct-badge' : 'wrong-badge'}}">
+            {{item.isCorrect ? '✓ 正确' : '✗ 错误'}}
+          </view>
+        </view>
+        <view class="question-text">{{item.content}}</view>
+        <view class="answer-compare">
+          <view class="answer-row">
+            <text class="answer-label">你的答案</text>
+            <text class="answer-value user-ans">{{item.userAnswer || '未作答'}}</text>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">正确答案</text>
+            <text class="answer-value correct-ans">{{item.correctAnswer}}</text>
+          </view>
+        </view>
+        <view class="score-row">
+          <text class="score-text">得分</text>
+          <text class="score-number">{{item.score}}分</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text class="empty-text">暂无答题详情</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ClubApplicationMapper">
+
+    <select id="selectByStudentId" parameterType="java.lang.Integer" resultType="com.mynote.entity.ClubApplication">
+        SELECT
+            ca.id,
+            ca.clubId,
+            ca.studentId,
+            ca.status,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.reviewerId,
+            ca.rejectReason,
+            c.clubName,
+            c.logo,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE ca.studentId = #{studentId}
+        ORDER BY ca.applyTime DESC
+    </select>
+
+    <select id="selectByClubIdAndStudentId" parameterType="java.util.Map" resultType="com.mynote.entity.ClubApplication">
+        SELECT * FROM club_application
+        WHERE clubId = #{clubId} AND studentId = #{studentId}
+    </select>
+
+    <select id="selectByClubIdAndStatus" parameterType="java.util.Map" resultType="com.mynote.entity.ClubApplication">
+        SELECT
+            ca.id,
+            ca.clubId,
+            ca.studentId,
+            ca.status,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.reviewerId,
+            ca.rejectReason,
+            u.realName as studentName,
+            u.studentId as studentId_no
+        FROM club_application ca
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE ca.clubId = #{clubId} AND ca.status = #{status}
+        ORDER BY ca.applyTime DESC
+    </select>
+
+    <insert id="insert" parameterType="com.mynote.entity.ClubApplication" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO club_application (clubId, studentId, status, applyTime)
+        VALUES (#{clubId}, #{studentId}, #{status}, #{applyTime})
+    </insert>
+
+    <update id="update" parameterType="com.mynote.entity.ClubApplication">
+        UPDATE club_application
+        SET
+            status = #{status},
+            reviewTime = #{reviewTime},
+            reviewerId = #{reviewerId},
+            rejectReason = #{rejectReason}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM club_application WHERE id = #{id}
+    </delete>
+
+    <select id="selectAll" resultType="com.mynote.entity.ClubApplication">
+        SELECT
+            ca.id,
+            ca.clubId,
+            ca.studentId,
+            ca.status,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.reviewerId,
+            ca.rejectReason,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+        ORDER BY ca.applyTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.ClubApplication">
+        SELECT
+            ca.id,
+            ca.clubId,
+            ca.studentId,
+            ca.status,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.reviewerId,
+            ca.rejectReason,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE ca.id = #{id}
+    </select>
+
+    <select id="checkApprovedApplication" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM club_application
+        WHERE clubId = #{clubId} AND studentId = #{studentId} AND status = '已通过'
+    </select>
+
+    <select id="selectByPresidentId" resultType="com.mynote.entity.ClubApplication">
+        SELECT
+            ca.id,
+            ca.clubId,
+            ca.studentId,
+            ca.status,
+            ca.applyTime,
+            ca.reviewTime,
+            ca.reviewerId,
+            ca.rejectReason,
+            c.clubName,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+        ORDER BY ca.applyTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByPresidentId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM club_application ca
+        LEFT JOIN club c ON ca.clubId = c.id
+        LEFT JOIN user u ON ca.studentId = u.id
+        WHERE c.presidentId = #{presidentId}
+        <if test="clubName != null and clubName != ''">
+            AND c.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND ca.status = #{status}
+        </if>
+    </select>
+
+</mapper>
+

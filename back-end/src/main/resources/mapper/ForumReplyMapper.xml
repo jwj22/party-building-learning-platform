@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ForumReplyMapper">
+
+    <select id="selectByPostId" parameterType="java.lang.Integer" resultType="com.mynote.entity.ForumReply">
+        SELECT
+            fr.id,
+            fr.postId,
+            fr.studentId,
+            fr.content,
+            fr.createTime,
+            u.realName AS studentName,
+            u.avatar AS avatar
+        FROM forum_reply fr
+        LEFT JOIN user u ON fr.studentId = u.id
+        WHERE fr.postId = #{postId}
+        ORDER BY fr.createTime ASC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.ForumReply">
+        SELECT
+            fr.id,
+            fr.postId,
+            fr.studentId,
+            fr.content,
+            fr.createTime,
+            u.realName AS studentName,
+            u.avatar AS avatar,
+            fp.title AS postTitle,
+            fp.images AS postImages,
+            fp.video AS postVideo
+        FROM forum_reply fr
+        LEFT JOIN user u ON fr.studentId = u.id
+        LEFT JOIN forum_post fp ON fr.postId = fp.id
+        WHERE fr.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.mynote.entity.ForumReply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO forum_reply (postId, studentId, content, createTime)
+        VALUES (#{postId}, #{studentId}, #{content}, #{createTime})
+    </insert>
+
+    <select id="selectAll" resultType="com.mynote.entity.ForumReply">
+        SELECT
+            fr.id,
+            fr.postId,
+            fr.studentId,
+            fr.content,
+            fr.createTime,
+            u.realName AS studentName,
+            u.avatar AS avatar,
+            fp.title AS postTitle,
+            fp.images AS postImages,
+            fp.video AS postVideo
+        FROM forum_reply fr
+        LEFT JOIN user u ON fr.studentId = u.id
+        LEFT JOIN forum_post fp ON fr.postId = fp.id
+        WHERE 1=1
+        <if test="postTitle != null and postTitle != ''">
+            AND fp.title LIKE CONCAT('%', #{postTitle}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fr.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fr.createTime &lt;= #{createTimeEnd}
+        </if>
+        ORDER BY fr.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM forum_reply fr
+        LEFT JOIN user u ON fr.studentId = u.id
+        LEFT JOIN forum_post fp ON fr.postId = fp.id
+        WHERE 1=1
+        <if test="postTitle != null and postTitle != ''">
+            AND fp.title LIKE CONCAT('%', #{postTitle}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND u.realName LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fr.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fr.createTime &lt;= #{createTimeEnd}
+        </if>
+    </select>
+
+    <update id="update" parameterType="com.mynote.entity.ForumReply">
+        UPDATE forum_reply
+        SET content = #{content}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        DELETE FROM forum_reply WHERE id = #{id}
+    </delete>
+
+    <select id="selectByStudentId" resultType="com.mynote.entity.ForumReply">
+        SELECT
+            fr.id,
+            fr.postId,
+            fr.studentId,
+            fr.content,
+            fr.createTime,
+            u.realName AS studentName,
+            u.avatar AS avatar,
+            fp.title AS postTitle,
+            fp.images AS postImages,
+            fp.video AS postVideo
+        FROM forum_reply fr
+        LEFT JOIN user u ON fr.studentId = u.id
+        LEFT JOIN forum_post fp ON fr.postId = fp.id
+        WHERE fr.studentId = #{studentId}
+        <if test="postTitle != null and postTitle != ''">
+            AND fp.title LIKE CONCAT('%', #{postTitle}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fr.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fr.createTime &lt;= #{createTimeEnd}
+        </if>
+        ORDER BY fr.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByStudentId" resultType="int">
+        SELECT COUNT(*) FROM forum_reply fr
+        LEFT JOIN forum_post fp ON fr.postId = fp.id
+        WHERE fr.studentId = #{studentId}
+        <if test="postTitle != null and postTitle != ''">
+            AND fp.title LIKE CONCAT('%', #{postTitle}, '%')
+        </if>
+        <if test="createTimeBegin != null and createTimeBegin != ''">
+            AND fr.createTime >= #{createTimeBegin}
+        </if>
+        <if test="createTimeEnd != null and createTimeEnd != ''">
+            AND fr.createTime &lt;= #{createTimeEnd}
+        </if>
+    </select>
+
+</mapper>
+

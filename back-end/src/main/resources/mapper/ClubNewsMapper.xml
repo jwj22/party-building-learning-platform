@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ClubNewsMapper">
+
+    <select id="selectAll" resultType="com.mynote.entity.ClubNews">
+        SELECT
+            cn.id,
+            cn.clubId,
+            cn.title,
+            cn.content,
+            cn.coverImage,
+            cn.publishTime,
+            cn.publisherId,
+            cn.status,
+            cn.createTime,
+            u.realName AS publisherName,
+            c.clubName AS clubName
+        FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        LEFT JOIN club c ON cn.clubId = c.id
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="publisherName != null and publisherName != ''">
+            AND u.realName LIKE CONCAT('%', #{publisherName}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+        ORDER BY cn.publishTime DESC, cn.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="publisherName != null and publisherName != ''">
+            AND u.realName LIKE CONCAT('%', #{publisherName}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.ClubNews">
+        SELECT
+            cn.id,
+            cn.clubId,
+            cn.title,
+            cn.content,
+            cn.coverImage,
+            cn.publishTime,
+            cn.publisherId,
+            cn.status,
+            cn.createTime,
+            u.realName AS publisherName,
+            c.clubName AS clubName
+        FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        LEFT JOIN club c ON cn.clubId = c.id
+        WHERE cn.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.mynote.entity.ClubNews" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO club_news (clubId, title, content, coverImage, publishTime, publisherId, status, createTime)
+        VALUES (#{clubId}, #{title}, #{content}, #{coverImage}, #{publishTime}, #{publisherId}, #{status}, #{createTime})
+    </insert>
+
+    <update id="update" parameterType="com.mynote.entity.ClubNews">
+        UPDATE club_news
+        SET clubId = #{clubId},
+            title = #{title},
+            content = #{content},
+            coverImage = #{coverImage},
+            publishTime = #{publishTime},
+            publisherId = #{publisherId},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        DELETE FROM club_news WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE club_news
+        SET status = #{status},
+            publishTime = #{publishTime}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectPublished" resultType="com.mynote.entity.ClubNews">
+        SELECT
+            cn.id,
+            cn.clubId,
+            cn.title,
+            cn.content,
+            cn.coverImage,
+            cn.publishTime,
+            cn.publisherId,
+            cn.status,
+            cn.createTime,
+            u.realName AS publisherName,
+            c.clubName AS clubName
+        FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        LEFT JOIN club c ON cn.clubId = c.id
+        WHERE cn.status = '已发布'
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+        ORDER BY cn.publishTime DESC, cn.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countPublished" resultType="int">
+        SELECT COUNT(*) FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        WHERE cn.status = '已发布'
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+    </select>
+
+    <select id="selectByPublisherId" resultType="com.mynote.entity.ClubNews">
+        SELECT
+            cn.id,
+            cn.clubId,
+            cn.title,
+            cn.content,
+            cn.coverImage,
+            cn.publishTime,
+            cn.publisherId,
+            cn.status,
+            cn.createTime,
+            u.realName AS publisherName,
+            c.clubName AS clubName
+        FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        LEFT JOIN club c ON cn.clubId = c.id
+        WHERE cn.publisherId = #{publisherId}
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+        ORDER BY cn.publishTime DESC, cn.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByPublisherId" resultType="int">
+        SELECT COUNT(*) FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        WHERE cn.publisherId = #{publisherId}
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="clubId != null">
+            AND cn.clubId = #{clubId}
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+    </select>
+
+    <select id="selectByClubId" resultType="com.mynote.entity.ClubNews">
+        SELECT
+            cn.id,
+            cn.clubId,
+            cn.title,
+            cn.content,
+            cn.coverImage,
+            cn.publishTime,
+            cn.publisherId,
+            cn.status,
+            cn.createTime,
+            u.realName AS publisherName,
+            c.clubName AS clubName
+        FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        LEFT JOIN club c ON cn.clubId = c.id
+        WHERE cn.clubId = #{clubId}
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+        ORDER BY cn.publishTime DESC, cn.createTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByClubId" resultType="int">
+        SELECT COUNT(*) FROM club_news cn
+        LEFT JOIN user u ON cn.publisherId = u.id
+        WHERE cn.clubId = #{clubId}
+        <if test="title != null and title != ''">
+            AND cn.title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND cn.status = #{status}
+        </if>
+        <if test="publishTimeBegin != null and publishTimeBegin != ''">
+            AND cn.publishTime >= #{publishTimeBegin}
+        </if>
+        <if test="publishTimeEnd != null and publishTimeEnd != ''">
+            AND cn.publishTime &lt;= #{publishTimeEnd}
+        </if>
+    </select>
+
+</mapper>
+

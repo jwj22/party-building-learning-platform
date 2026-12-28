@@ -1,0 +1,223 @@
+<!--pages/clubEstablishment/clubEstablishment.wxml-->
+<scroll-view scroll-y class="container">
+  <view class="form-box">
+    <view class="form-header">
+      <text class="title">新建板块申请</text>
+      <text class="subtitle">填写完整的板块信息提交成立申请，包括板块名称、分类、简介、成立时间、负责人联系方式等。提交后请等待管理员审核。</text>
+    </view>
+
+    <form bindsubmit="handleSubmit">
+      <!-- 基本信息 -->
+      <view class="form-section">
+        <view class="section-title">基本信息</view>
+        
+        <view class="form-item">
+          <view class="label required">板块名称</view>
+          <input 
+            class="input {{errors.clubName ? 'error' : ''}}" 
+            type="text" 
+            name="clubName" 
+            placeholder="请输入板块名称"
+            value="{{form.clubName}}"
+            bindinput="onClubNameInput"
+            maxlength="100"
+          />
+          <view class="error-text" wx:if="{{errors.clubName}}">{{errors.clubName}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">板块分类</view>
+          <view class="category-tags {{errors.categoryId ? 'error-border' : ''}}">
+            <view 
+              wx:for="{{categoryList}}" 
+              wx:key="id"
+              class="category-tag {{form.categoryId === item.id ? 'active' : ''}}"
+              bindtap="onCategorySelect"
+              data-category-id="{{item.id}}"
+            >
+              {{item.categoryName}}
+            </view>
+          </view>
+          <view class="error-text" wx:if="{{errors.categoryId}}">{{errors.categoryId}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label">板块logo</view>
+          <view class="logo-section">
+            <view class="logo-preview" wx:if="{{form.logo}}">
+              <image class="logo-img" src="{{form.logo}}" mode="aspectFill"></image>
+              <view class="logo-remove" bindtap="handleRemoveLogo">×</view>
+            </view>
+            <view class="logo-placeholder" wx:else>
+              <text class="logo-icon">📷</text>
+              <text class="logo-text">暂无logo</text>
+            </view>
+            <button 
+              class="logo-btn" 
+              bindtap="handleChooseLogo"
+              disabled="{{logoUploading}}"
+            >
+              {{logoUploading ? '上传中...' : '选择图片'}}
+            </button>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">板块简介</view>
+          <textarea 
+            class="textarea {{errors.description ? 'error' : ''}}" 
+            name="description" 
+            placeholder="请输入板块简介"
+            value="{{form.description}}"
+            bindinput="onDescriptionInput"
+            maxlength="1000"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">成立时间</view>
+          <picker 
+            mode="date" 
+            value="{{form.foundingTime}}"
+            bindchange="onFoundingTimeChange"
+          >
+            <view class="picker-view {{errors.foundingTime ? 'error' : ''}}">
+              <text class="{{form.foundingTime ? '' : 'placeholder'}}">
+                {{form.foundingTime || '请选择成立时间'}}
+              </text>
+              <text class="picker-arrow">></text>
+            </view>
+          </picker>
+          <view class="error-text" wx:if="{{errors.foundingTime}}">{{errors.foundingTime}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">负责人联系电话</view>
+          <input 
+            class="input {{errors.presidentPhone ? 'error' : ''}}" 
+            type="number" 
+            name="presidentPhone" 
+            placeholder="请输入负责人联系电话"
+            value="{{form.presidentPhone}}"
+            bindinput="onPresidentPhoneInput"
+            maxlength="20"
+          />
+          <view class="error-text" wx:if="{{errors.presidentPhone}}">{{errors.presidentPhone}}</view>
+        </view>
+      </view>
+
+      <!-- 板块详情 -->
+      <view class="form-section">
+        <view class="section-title">板块详情</view>
+        
+        <view class="form-item">
+          <view class="label required">板块宗旨</view>
+          <textarea 
+            class="textarea {{errors.purpose ? 'error' : ''}}" 
+            name="purpose" 
+            placeholder="请输入板块宗旨"
+            value="{{form.purpose}}"
+            bindinput="onPurposeInput"
+            maxlength="1000"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.purpose}}">{{errors.purpose}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">板块章程</view>
+          <textarea 
+            class="textarea {{errors.constitution ? 'error' : ''}}" 
+            name="constitution" 
+            placeholder="请输入板块章程"
+            value="{{form.constitution}}"
+            bindinput="onConstitutionInput"
+            maxlength="2000"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.constitution}}">{{errors.constitution}}</view>
+        </view>
+      </view>
+
+      <!-- 人员信息 -->
+      <view class="form-section">
+        <view class="section-title">人员信息</view>
+        
+        <view class="form-item">
+          <view class="label required">发起人信息</view>
+          <textarea 
+            class="textarea {{errors.founderInfo ? 'error' : ''}}" 
+            name="founderInfo" 
+            placeholder="请输入发起人信息，包括姓名、学号、班级、专业等"
+            value="{{form.founderInfo}}"
+            bindinput="onFounderInfoInput"
+            maxlength="500"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.founderInfo}}">{{errors.founderInfo}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="label required">指导老师信息</view>
+          <textarea 
+            class="textarea {{errors.advisorInfo ? 'error' : ''}}" 
+            name="advisorInfo" 
+            placeholder="请输入指导老师信息，包括姓名、职务、联系电话等"
+            value="{{form.advisorInfo}}"
+            bindinput="onAdvisorInfoInput"
+            maxlength="500"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.advisorInfo}}">{{errors.advisorInfo}}</view>
+        </view>
+      </view>
+
+      <!-- 活动计划 -->
+      <view class="form-section">
+        <view class="section-title">活动计划</view>
+        
+        <view class="form-item">
+          <view class="label required">板块活动计划</view>
+          <textarea 
+            class="textarea {{errors.activityPlan ? 'error' : ''}}" 
+            name="activityPlan" 
+            placeholder="请输入板块活动计划"
+            value="{{form.activityPlan}}"
+            bindinput="onActivityPlanInput"
+            maxlength="1000"
+            auto-height
+          ></textarea>
+          <view class="error-text" wx:if="{{errors.activityPlan}}">{{errors.activityPlan}}</view>
+        </view>
+      </view>
+
+      <!-- 按钮组 -->
+      <view class="button-group">
+        <button 
+          class="submit-btn" 
+          form-type="submit"
+          loading="{{isSubmitting}}"
+          disabled="{{isSubmitting}}"
+        >
+          {{isSubmitting ? '提交中...' : '提交申请'}}
+        </button>
+        <button 
+          class="reset-btn" 
+          bindtap="handleReset"
+          disabled="{{isSubmitting}}"
+        >
+          重置
+        </button>
+        <button 
+          class="cancel-btn" 
+          bindtap="handleCancel"
+          disabled="{{isSubmitting}}"
+        >
+          取消
+        </button>
+      </view>
+    </form>
+  </view>
+</scroll-view>

@@ -1,0 +1,140 @@
+<!--pages/myReplies/myReplies.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">我的评论</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索帖子标题" 
+            value="{{searchForm.postTitle}}"
+            bindinput="onPostTitleInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="search-row">
+        <view class="search-item">
+          <picker mode="date" value="{{searchForm.createTimeBeginDate}}" bindchange="onStartTimeChange">
+            <view class="picker-view">
+              <text class="picker-text">{{searchForm.createTimeBeginDate || '选择开始日期'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        <view class="search-item">
+          <picker mode="date" value="{{searchForm.createTimeEndDate}}" bindchange="onEndTimeChange">
+            <view class="picker-view">
+              <text class="picker-text">{{searchForm.createTimeEndDate || '选择结束日期'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="reply-section">
+    <view class="section-header" wx:if="{{replies.length > 0}}">
+      <text class="section-title">评论列表</text>
+      <text class="section-count">共{{total}}条</text>
+    </view>
+
+    <view wx:if="{{loading && replies.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{replies.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">💭</text>
+      <text class="empty-text">暂无评论数据</text>
+      <text class="empty-tips">快去论坛发表评论吧</text>
+    </view>
+    
+    <view wx:else class="reply-list">
+      <view wx:for="{{replies}}" wx:key="id" class="reply-item">
+        <!-- 帖子信息区域 -->
+        <view class="post-info-section">
+          <view class="post-header">
+            <text class="post-title-label">相关帖子：</text>
+            <text class="post-title" bindtap="handleViewPost" data-post-id="{{item.postId}}">{{item.postTitle || '未知帖子'}}</text>
+          </view>
+          <view class="post-images" wx:if="{{item.postImageList.length > 0}}">
+            <view 
+              wx:for="{{item.postImageList}}" 
+              wx:for-item="image" 
+              wx:for-index="imgIndex" 
+              wx:key="*this"
+              class="post-image-item"
+              style="z-index: {{item.postImageList.length - imgIndex}}"
+              bindtap="handlePreviewPostImages"
+              data-images="{{item.postImages}}"
+              data-index="{{imgIndex}}"
+            >
+              <image src="{{image}}" class="post-image" mode="aspectFill"></image>
+            </view>
+            <view 
+              wx:if="{{item.postImageList.length > 3}}"
+              class="post-image-more"
+              style="z-index: 0"
+            >
+              <text class="more-text">+{{item.postImageList.length - 3}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 评论内容区域 -->
+        <view class="reply-info-section">
+          <view class="reply-content-text">
+            <text class="reply-label">我的评论：</text>
+            <text class="reply-content">{{item.content}}</text>
+          </view>
+          <view class="reply-meta">
+            <text class="meta-item">
+              <text class="meta-icon">🕐</text>
+              <text class="meta-text">{{item.formattedCreateTime}}</text>
+            </text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="reply-actions">
+          <button class="action-button view-btn" bindtap="handleViewPost" data-post-id="{{item.postId}}" catchtap="true">查看帖子</button>
+          <button class="action-button delete-btn" bindtap="handleDelete" data-reply="{{item}}" catchtap="true">删除评论</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分页 -->
+    <view class="pagination-wrapper" wx:if="{{replies.length > 0 && total > pageSize}}">
+      <view class="pagination">
+        <button 
+          class="page-btn prev-btn" 
+          bindtap="handlePrevPage"
+          disabled="{{pageNumber <= 1}}"
+        >
+          上一页
+        </button>
+        <view class="page-info">
+          <text class="page-text">第{{pageNumber}}页 / 共{{totalPages}}页</text>
+        </view>
+        <button 
+          class="page-btn next-btn" 
+          bindtap="handleNextPage"
+          disabled="{{pageNumber >= totalPages}}"
+        >
+          下一页
+        </button>
+      </view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,68 @@
+/* pages/qindex.wxss */
+.page {
+  background-color: #f5f7fc;
+  min-height: 100vh;
+  padding: 32rpx 32rpx 0 32rpx;
+}
+
+.header {
+  padding: 40rpx 0 32rpx 0;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #1e3a8a;   /* 深蓝色 */
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx 36rpx 32rpx 36rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  border: 1rpx solid #e9ecf0;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.card:active {
+  background-color: #f8fafd;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #1e2a3e;
+  display: block;
+  margin-bottom: 12rpx;
+  padding-right: 40rpx;
+}
+
+.card-desc {
+  font-size: 28rpx;
+  color: #7c8b9c;
+  line-height: 1.4;
+  display: block;
+}
+
+.card-arrow {
+  position: absolute;
+  right: 32rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 44rpx;
+  color: #bdc4d0;
+}
+
+.empty {
+  text-align: center;
+  padding-top: 200rpx;
+  color: #9aa9b9;
+  font-size: 30rpx;
+}

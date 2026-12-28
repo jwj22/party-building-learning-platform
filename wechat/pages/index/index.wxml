@@ -1,0 +1,200 @@
+<!--index.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-downrefresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 轮播图 -->
+  <swiper wx:if="{{carouselItems.length > 0}}" class="carousel-section" indicator-dots indicator-active-color="#1e3a8a" autoplay circular interval="5000" duration="500">
+    <swiper-item wx:for="{{carouselItems}}" wx:key="index" bindtap="handleCarouselClick" data-item="{{item}}">
+      <view class="carousel-item" style="background-image: url({{item.url}});">
+        <view class="carousel-overlay"></view>
+        <view class="carousel-content" wx:if="{{item.title || item.description}}">
+          <view class="carousel-title" wx:if="{{item.title}}">{{item.title}}</view>
+          <view class="carousel-description" wx:if="{{item.description}}">{{item.description}}</view>
+          <view class="carousel-action" wx:if="{{item.link}}">
+            <text>了解更多</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 欢迎区域 -->
+  <view class="welcome-section">
+    <view class="welcome-header">
+      <text class="title">欢迎回来，{{userInfo.username || userInfo.realName}}</text>
+      <text class="date">{{currentDate}}</text>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">模块导航</text>
+    </view>
+    <view class="section-body">
+      <view class="quick-access-grid">
+        <view class="quick-access-item" data-type="clubList" bindtap="navigateModule">
+          <view class="quick-access-icon">🏢</view>
+          <text class="quick-access-text">板块一览</text>
+        </view>
+
+        <view class="quick-access-item" data-type="clubApplication" bindtap="navigateModule">
+          <view class="quick-access-icon">📝</view>
+          <text class="quick-access-text">加入板块申请</text>
+        </view>
+
+        <view class="quick-access-item" data-type="myClubs" bindtap="navigateModule">
+          <view class="quick-access-icon">👥</view>
+          <text class="quick-access-text">我的板块</text>
+        </view>
+
+        <view class="quick-access-item" data-type="clubEstablishment" bindtap="navigateModule">
+          <view class="quick-access-icon">➕</view>
+          <text class="quick-access-text">板块成立申请</text>
+        </view>
+
+        <view class="quick-access-item" data-type="activityList" bindtap="navigateModule">
+          <view class="quick-access-icon">🎯</view>
+          <text class="quick-access-text">活动一览</text>
+        </view>
+
+        <view class="quick-access-item" data-type="forum" bindtap="navigateModule">
+          <view class="quick-access-icon">💬</view>
+          <text class="quick-access-text">板块论坛</text>
+        </view>
+
+        <view class="quick-access-item" data-type="news" bindtap="navigateModule">
+          <view class="quick-access-icon">📰</view>
+          <text class="quick-access-text">板块资讯</text>
+        </view>
+
+        <view class="quick-access-item" data-type="announcement" bindtap="navigateModule">
+          <view class="quick-access-icon">📣</view>
+          <text class="quick-access-text">公告列表</text>
+        </view>
+
+        <view class="quick-access-item" data-type="myReplies" bindtap="navigateModule">
+          <view class="quick-access-icon">💭</view>
+          <text class="quick-access-text">我的评论</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 板块一览 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">板块一览</text>
+      <view class="more-link" bindtap="navigateTo" data-url="/pages/club/club">
+        更多 >
+      </view>
+    </view>
+    <view class="section-body">
+      <view wx:if="{{loadingClubs}}" class="loading-wrapper">
+        <text>加载中...</text>
+      </view>
+      <view wx:elif="{{clubs.length === 0}}" class="empty-wrapper">
+        <text>暂无板块</text>
+      </view>
+      <view wx:else class="card-grid">
+        <view wx:for="{{clubsPreview}}" wx:key="id" class="preview-card" bindtap="handleViewClub" data-club="{{item}}">
+          <image src="{{item.logo}}" class="card-image" mode="aspectFill"></image>
+          <view class="card-info">
+            <text class="card-name">{{item.clubName}}</text>
+            <text class="card-meta">{{item.categoryName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动一览 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">活动一览</text>
+      <view class="more-link" bindtap="navigateTo" data-url="/pages/activity/activity">
+        更多 >
+      </view>
+    </view>
+    <view class="section-body">
+      <view wx:if="{{loadingActivities}}" class="loading-wrapper">
+        <text>加载中...</text>
+      </view>
+      <view wx:elif="{{activities.length === 0}}" class="empty-wrapper">
+        <text>暂无活动</text>
+      </view>
+      <view wx:else class="card-grid">
+        <view wx:for="{{activitiesPreview}}" wx:key="id" class="preview-card" bindtap="handleViewActivity" data-activity="{{item}}">
+          <image wx:if="{{item.posters}}" src="{{getFirstPoster(item.posters)}}" class="card-image" mode="aspectFill"></image>
+          <view wx:else class="card-image no-image">
+            <text class="no-image-icon">📌</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.activityName}}</text>
+            <text class="card-meta">{{item.clubName}}</text>
+            <text class="card-meta">{{formatDate(item.startTime)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资讯一览 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">资讯一览</text>
+      <view class="more-link" bindtap="navigateTo" data-url="/pages/news/news">
+        更多 >
+      </view>
+    </view>
+    <view class="section-body">
+      <view wx:if="{{loadingNews}}" class="loading-wrapper">
+        <text>加载中...</text>
+      </view>
+      <view wx:elif="{{newsList.length === 0}}" class="empty-wrapper">
+        <text>暂无资讯</text>
+      </view>
+      <view wx:else class="card-grid">
+        <view wx:for="{{newsPreview}}" wx:key="id" class="preview-card" bindtap="handleViewNews" data-news="{{item}}">
+          <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" class="card-image" mode="aspectFill"></image>
+          <view wx:else class="card-image no-image">
+            <text class="no-image-icon">📰</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.title}}</text>
+            <text class="card-meta">{{item.clubName}}</text>
+            <text class="card-meta">{{formatDate(item.publishTime)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告一览 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">公告一览</text>
+      <view class="more-link" bindtap="navigateTo" data-url="/pages/announcement/announcement">
+        更多 >
+      </view>
+    </view>
+    <view class="section-body">
+      <view wx:if="{{loadingAnnouncements}}" class="loading-wrapper">
+        <text>加载中...</text>
+      </view>
+      <view wx:elif="{{announcements.length === 0}}" class="empty-wrapper">
+        <text>暂无公告</text>
+      </view>
+      <view wx:else class="card-grid">
+        <view wx:for="{{announcementsPreview}}" wx:key="id" class="preview-card" bindtap="handleViewAnnouncement" data-announcement="{{item}}">
+          <image wx:if="{{item.firstImage}}" src="{{item.firstImage}}" class="card-image" mode="aspectFill"></image>
+          <view wx:else class="card-image no-image">
+            <text class="no-image-icon">📣</text>
+          </view>
+          <view class="card-info">
+            <text class="card-name">{{item.title}}</text>
+            <text class="card-meta">{{item.publisherName}}</text>
+            <text class="card-meta">{{formatDate(item.publishTime)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

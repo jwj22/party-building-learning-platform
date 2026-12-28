@@ -1,0 +1,11 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <block wx:if="{{historyList.length > 0}}">
+    <view class="card history-item" wx:for="{{historyList}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="bank-name">{{item.bankName}}</view>
+      <view class="score">得分：{{item.userScore}}/{{item.totalScore}}</view>
+      <view class="time">时间：{{item.startTime}}</view>
+    </view>
+  </block>
+  <view wx:else class="empty-tip">暂无答题记录</view>
+</view>

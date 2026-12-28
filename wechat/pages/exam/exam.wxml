@@ -1,0 +1,48 @@
+<!--pages/exam/exam.wxml-->
+<view class="container" wx:if="{{questions.length > 0}}">
+  <view class="progress">第{{currentIndex+1}}/{{questions.length}}题</view>
+
+  <view class="card question-card">
+    <view class="question-content">{{currentIndex+1}}. {{questions[currentIndex].content}}</view>
+
+    <!-- 单选 -->
+    <block wx:if="{{questions[currentIndex].type === 1}}">
+      <radio-group bindchange="onAnswerChange" data-qid="{{questions[currentIndex].id}}">
+        <label class="option" wx:for="{{questions[currentIndex].options}}" wx:key="index">
+          <radio value="{{item}}" checked="{{userAnswers[questions[currentIndex].id] === item}}" />
+          <text>{{item}}</text>
+        </label>
+      </radio-group>
+    </block>
+
+    <!-- 多选 → 样式和单选完全一致 ✅ -->
+    <block wx:elif="{{questions[currentIndex].type === 2}}">
+      <checkbox-group bindchange="onAnswerChange" data-qid="{{questions[currentIndex].id}}">
+        <label class="option" wx:for="{{questions[currentIndex].options}}" wx:key="index">
+          <checkbox value="{{item}}" checked="{{checkedMap[questions[currentIndex].id] && checkedMap[questions[currentIndex].id][index]}}" />
+          <text>{{item}}</text>
+        </label>
+      </checkbox-group>
+    </block>
+
+    <!-- 判断 -->
+    <block wx:elif="{{questions[currentIndex].type === 3}}">
+      <radio-group bindchange="onAnswerChange" data-qid="{{questions[currentIndex].id}}">
+        <label class="option">
+          <radio value="T" checked="{{userAnswers[questions[currentIndex].id] === 'T'}}" /> 正确
+        </label>
+        <label class="option">
+          <radio value="F" checked="{{userAnswers[questions[currentIndex].id] === 'F'}}" /> 错误
+        </label>
+      </radio-group>
+    </block>
+  </view>
+
+  <view class="btn-group">
+    <button class="btn-nav" bindtap="prev" disabled="{{currentIndex === 0}}">上一题</button>
+    <button class="btn-nav" bindtap="next" disabled="{{currentIndex === questions.length-1}}">下一题</button>
+  </view>
+  <button class="btn-primary" bindtap="submitExam">提交试卷</button>
+</view>
+
+<view wx:else class="loading">加载中...</view>

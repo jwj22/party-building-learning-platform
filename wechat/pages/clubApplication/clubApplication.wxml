@@ -1,0 +1,107 @@
+<!--pages/clubApplication/clubApplication.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">申请搜索</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索板块名称" 
+            value="{{searchForm.clubName}}"
+            data-field="clubName"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="status-filter-section">
+        <view class="filter-label">申请状态：</view>
+        <view class="filter-buttons">
+          <view 
+            class="filter-button {{!searchForm.status ? 'active' : ''}}"
+            bindtap="onStatusSelect"
+            data-status=""
+          >
+            全部
+          </view>
+          <view 
+            wx:for="{{statusOptions}}" 
+            wx:key="*this"
+            class="filter-button {{searchForm.status === item ? 'active' : ''}}"
+            bindtap="onStatusSelect"
+            data-status="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 申请列表 -->
+  <view class="application-section">
+    <view class="section-header">
+      <text class="section-title">申请列表</text>
+      <text class="section-count" wx:if="{{applicationList.length > 0}}">共{{applicationList.length}}条</text>
+    </view>
+
+    <view wx:if="{{loading && applicationList.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{applicationList.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无申请记录</text>
+      <text class="empty-tips">试试调整搜索条件</text>
+    </view>
+    
+    <view wx:else class="application-list">
+      <view wx:for="{{applicationList}}" wx:key="id" class="application-item">
+        <view class="application-content">
+          <view class="application-header">
+            <view class="application-id">
+              <text class="id-label">ID：</text>
+              <text class="id-value">{{item.id}}</text>
+            </view>
+            <view class="application-status">
+              <text class="status-text status-{{item.statusType}}">{{item.status}}</text>
+            </view>
+          </view>
+          <view class="application-info">
+            <view class="info-item">
+              <text class="info-label">板块名称：</text>
+              <text class="info-value">{{item.clubName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">申请时间：</text>
+              <text class="info-value">{{item.formattedApplyTime}}</text>
+            </view>
+            <view class="info-item" wx:if="{{item.reviewTime}}">
+              <text class="info-label">审核时间：</text>
+              <text class="info-value">{{item.formattedReviewTime}}</text>
+            </view>
+          </view>
+          <view class="application-actions">
+            <button 
+              class="action-button detail-btn" 
+              bindtap="handleViewDetail" 
+              data-application="{{item}}"
+            >
+              查看详情
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

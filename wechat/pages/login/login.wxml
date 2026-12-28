@@ -1,0 +1,61 @@
+<!--login.wxml-->
+<view class="login-container">
+  <view class="login-box">
+    <view class="login-header">
+      <text class="title">计算机工程学院党建知识学习平台</text>
+      <text class="subtitle">微信小程序版</text>
+    </view>
+
+    <form bindsubmit="handleLogin">
+      <!-- 用户名输入框 -->
+      <view class="form-item">
+        <view class="label">用户名</view>
+        <input 
+          class="input" 
+          type="text" 
+          name="username" 
+          placeholder="请输入用户名"
+          value="{{loginForm.username}}"
+          bindinput="handleUsernameInput"
+        />
+      </view>
+
+      <!-- 密码输入框 -->
+      <view class="form-item">
+        <view class="label">密码</view>
+        <input 
+          class="input" 
+          type="password" 
+          name="password" 
+          placeholder="请输入密码"
+          value="{{loginForm.password}}"
+          bindinput="handlePasswordInput"
+        />
+      </view>
+
+      <!-- 按钮组 -->
+      <view class="button-group">
+        <button 
+          class="login-btn" 
+          form-type="submit"
+          loading="{{isLoading}}"
+          disabled="{{isLoading}}"
+        >
+          登录
+        </button>
+      </view>
+
+      <!-- 链接 -->
+      <view class="link-group">
+        <text class="link-text">没有账号？</text>
+        <text class="link-action" bindtap="goToRegister">点击注册</text>
+      </view>
+    </form>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-message" wx:if="{{errorMessage}}">
+    {{errorMessage}}
+  </view>
+</view>
+

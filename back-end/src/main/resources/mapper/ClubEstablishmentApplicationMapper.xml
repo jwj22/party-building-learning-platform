@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mynote.mapper.ClubEstablishmentApplicationMapper">
+
+    <insert id="insert" parameterType="com.mynote.entity.ClubEstablishmentApplication" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO club_establishment_application (studentId, clubName, categoryId, logo, description, foundingTime, presidentPhone, purpose, constitution, founderInfo, advisorInfo, activityPlan, status, applyTime)
+        VALUES (#{studentId}, #{clubName}, #{categoryId}, #{logo}, #{description}, #{foundingTime}, #{presidentPhone}, #{purpose}, #{constitution}, #{founderInfo}, #{advisorInfo}, #{activityPlan}, #{status}, #{applyTime})
+    </insert>
+
+    <select id="selectByStudentId" parameterType="java.lang.Integer" resultType="com.mynote.entity.ClubEstablishmentApplication">
+        SELECT
+            cea.id,
+            cea.studentId,
+            cea.clubName,
+            cea.categoryId,
+            cc.categoryName,
+            cea.logo,
+            cea.description,
+            cea.foundingTime,
+            cea.presidentPhone,
+            cea.purpose,
+            cea.constitution,
+            cea.founderInfo,
+            cea.advisorInfo,
+            cea.activityPlan,
+            cea.status,
+            cea.applyTime,
+            cea.reviewTime,
+            cea.reviewerId,
+            cea.rejectReason,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_establishment_application cea
+        LEFT JOIN club_category cc ON cea.categoryId = cc.id
+        LEFT JOIN user u ON cea.studentId = u.id
+        WHERE cea.studentId = #{studentId}
+        ORDER BY cea.applyTime DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.mynote.entity.ClubEstablishmentApplication">
+        SELECT
+            cea.id,
+            cea.studentId,
+            cea.clubName,
+            cea.categoryId,
+            cc.categoryName,
+            cea.logo,
+            cea.description,
+            cea.foundingTime,
+            cea.presidentPhone,
+            cea.purpose,
+            cea.constitution,
+            cea.founderInfo,
+            cea.advisorInfo,
+            cea.activityPlan,
+            cea.status,
+            cea.applyTime,
+            cea.reviewTime,
+            cea.reviewerId,
+            cea.rejectReason,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_establishment_application cea
+        LEFT JOIN club_category cc ON cea.categoryId = cc.id
+        LEFT JOIN user u ON cea.studentId = u.id
+        WHERE cea.id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.mynote.entity.ClubEstablishmentApplication">
+        SELECT
+            cea.id,
+            cea.studentId,
+            cea.clubName,
+            cea.categoryId,
+            cc.categoryName,
+            cea.logo,
+            cea.description,
+            cea.foundingTime,
+            cea.presidentPhone,
+            cea.purpose,
+            cea.constitution,
+            cea.founderInfo,
+            cea.advisorInfo,
+            cea.activityPlan,
+            cea.status,
+            cea.applyTime,
+            cea.reviewTime,
+            cea.reviewerId,
+            cea.rejectReason,
+            u.realName as studentName,
+            u.studentId as studentIdNo
+        FROM club_establishment_application cea
+        LEFT JOIN club_category cc ON cea.categoryId = cc.id
+        LEFT JOIN user u ON cea.studentId = u.id
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND cea.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND cea.status = #{status}
+        </if>
+        <if test="applyTimeBegin != null and applyTimeBegin != ''">
+            AND cea.applyTime >= #{applyTimeBegin}
+        </if>
+        <if test="applyTimeEnd != null and applyTimeEnd != ''">
+            AND cea.applyTime &lt;= #{applyTimeEnd}
+        </if>
+        ORDER BY cea.applyTime DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM club_establishment_application cea
+        WHERE 1=1
+        <if test="clubName != null and clubName != ''">
+            AND cea.clubName LIKE CONCAT('%', #{clubName}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND cea.status = #{status}
+        </if>
+        <if test="applyTimeBegin != null and applyTimeBegin != ''">
+            AND cea.applyTime >= #{applyTimeBegin}
+        </if>
+        <if test="applyTimeEnd != null and applyTimeEnd != ''">
+            AND cea.applyTime &lt;= #{applyTimeEnd}
+        </if>
+    </select>
+
+    <update id="update" parameterType="com.mynote.entity.ClubEstablishmentApplication">
+        UPDATE club_establishment_application
+        SET status = #{status},
+            reviewTime = #{reviewTime},
+            reviewerId = #{reviewerId}
+            <if test="rejectReason != null">
+                , rejectReason = #{rejectReason}
+            </if>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
+

@@ -1,0 +1,77 @@
+<!--pages/announcementDetail/announcementDetail.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <view wx:if="{{loading && !announcement.id}}" class="loading-wrapper">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{!announcement.id}}" class="error-wrapper">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">公告不存在或未发布</text>
+    <button class="back-btn" bindtap="navigateBack">返回</button>
+  </view>
+
+  <view wx:else class="detail-container">
+    <!-- 头部信息 -->
+    <view class="detail-header">
+      <view class="header-content">
+        <view class="header-info">
+          <text class="announcement-title">{{announcement.title}}</text>
+          <view class="header-actions">
+            <button class="action-btn back-btn" bindtap="navigateBack">返回</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 内容区域 -->
+    <view class="detail-body">
+      <!-- 公告内容 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">公告内容</text>
+        </view>
+        <view class="section-content">
+          <view class="content-text">{{announcement.content}}</view>
+        </view>
+      </view>
+
+      <!-- 公告图片 -->
+      <view class="section" wx:if="{{announcement.imageList && announcement.imageList.length > 0}}">
+        <view class="section-title">
+          <text class="title-text">公告图片</text>
+        </view>
+        <view class="section-content">
+          <view class="images-list">
+            <view wx:for="{{announcement.imageList}}" wx:key="index" class="image-item">
+              <image src="{{item}}" class="announcement-image" mode="aspectFit" bindtap="handlePreviewImage" data-image="{{item}}"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 公告信息 -->
+      <view class="section">
+        <view class="section-title">
+          <text class="title-text">公告信息</text>
+        </view>
+        <view class="section-content">
+          <view class="info-list">
+            <view class="info-item" wx:if="{{announcement.publisherName}}">
+              <text class="info-label">发布人：</text>
+              <text class="info-value">{{announcement.publisherName}}</text>
+            </view>
+            <view class="info-item" wx:if="{{announcement.formattedPublishTime}}">
+              <text class="info-label">发布时间：</text>
+              <text class="info-value">{{announcement.formattedPublishTime}}</text>
+            </view>
+            <view class="info-item" wx:if="{{announcement.formattedCreateTime}}">
+              <text class="info-label">创建时间：</text>
+              <text class="info-value">{{announcement.formattedCreateTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

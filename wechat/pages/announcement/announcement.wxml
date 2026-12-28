@@ -1,0 +1,93 @@
+<!--pages/announcement/announcement.wxml-->
+<scroll-view scroll-y class="scroll-container" enable-pull-down-refresh="true" bindpullingdown="onPullDownRefresh">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-header">
+      <text class="search-title">公告搜索</text>
+    </view>
+    <view class="search-form">
+      <view class="search-row">
+        <view class="search-item">
+          <input 
+            class="search-input" 
+            placeholder="搜索公告标题" 
+            value="{{searchForm.title}}"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="handleSearch"
+          />
+        </view>
+      </view>
+      <view class="search-actions">
+        <button class="action-btn search-btn" bindtap="handleSearch">搜索</button>
+        <button class="action-btn reset-btn" bindtap="handleReset">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告列表 -->
+  <view class="announcement-section">
+    <view class="section-header">
+      <text class="section-title">公告列表</text>
+      <text class="section-count" wx:if="{{total > 0}}">共{{total}}条</text>
+    </view>
+
+    <view wx:if="{{loading && announcementList.length === 0}}" class="loading-wrapper">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{announcementList.length === 0}}" class="empty-wrapper">
+      <text class="empty-icon">📣</text>
+      <text class="empty-text">暂无公告数据</text>
+      <text class="empty-tips">试试调整搜索条件</text>
+    </view>
+    
+    <view wx:else class="announcement-list">
+      <view wx:for="{{announcementList}}" wx:key="id" class="announcement-item">
+        <view class="announcement-content">
+          <view class="announcement-images" wx:if="{{item.firstImage}}">
+            <image src="{{item.firstImage}}" class="announcement-image" mode="aspectFill" bindtap="handlePreviewImage" data-image="{{item.firstImage}}" data-image-list="{{item.imageList}}"></image>
+            <view wx:if="{{item.imageList.length > 1}}" class="image-count-badge">
+              <text class="image-count-text">+{{item.imageList.length}}</text>
+            </view>
+          </view>
+          <view class="announcement-images-placeholder" wx:else>
+            <text class="placeholder-icon">📣</text>
+          </view>
+          <view class="announcement-info">
+            <view class="announcement-header">
+              <text class="announcement-title">{{item.title}}</text>
+            </view>
+            <view class="announcement-meta">
+              <view class="meta-item" wx:if="{{item.publisherName}}">
+                <text class="meta-label">发布人：</text>
+                <text class="meta-value">{{item.publisherName}}</text>
+              </view>
+              <view class="meta-item" wx:if="{{item.formattedPublishTime}}">
+                <text class="meta-label">时间：</text>
+                <text class="meta-value">{{item.formattedPublishTime}}</text>
+              </view>
+            </view>
+            <view class="announcement-summary-wrapper" wx:if="{{item.content}}">
+              <text class="announcement-summary">{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="announcement-footer">
+          <button class="action-button detail-btn" bindtap="handleViewDetail" data-announcement="{{item}}">
+            查看详情
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loading && announcementList.length > 0}}" class="loading-more">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <view wx:if="{{announcementList.length >= total && announcementList.length > 0}}" class="no-more">
+      <text class="no-more-text">没有更多了</text>
+    </view>
+  </view>
+</scroll-view>
+

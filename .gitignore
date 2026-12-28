@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+
+# IDE
+.idea/
+*.iml
+
+# 工作区与自动化产物
+.workbuddy/
+@AutomationLog.txt
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地敏感文件与个人配置
+back-end/src/main/resources/application-local.yml
+wechat/project.private.config.json
+系统说明文档.txt
+系统说明文档_原件备份.txt
+*.miora
+uploads/
